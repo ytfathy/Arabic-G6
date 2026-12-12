@@ -8,10 +8,11 @@ const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- metadata ---------- */
+/* c = palette fill, d = dark shade of it for text, rings and bars */
 const SKILLS=[
- {k:"النحو",c:"#C2410C",g:"ن"},{k:"القراءة",c:"#0E7C7B",g:"ق"},{k:"النصوص",c:"#8B3A8F",g:"ش"},
- {k:"الإملاء",c:"#3B7D23",g:"ء"},{k:"الأساليب اللغوية",c:"#A16207",g:"أ"},{k:"الاستماع",c:"#B8860B",g:"س"},
- {k:"الكتابة",c:"#9F1239",g:"ك"},{k:"التحدث",c:"#0B5CAD",g:"ح"},{k:"الخط",c:"#5B4636",g:"خ"},{k:"تقييم تشخيصي",c:"#475569",g:"ت"}];
+ {k:"النحو",c:"#CB96BA",d:"#7A3A69",g:"ن"},{k:"القراءة",c:"#77A39A",d:"#2B5F56",g:"ق"},{k:"النصوص",c:"#B0B3D6",d:"#4B4F8C",g:"ش"},
+ {k:"الإملاء",c:"#D0DDC4",d:"#4C6335",g:"ء"},{k:"الأساليب اللغوية",c:"#E0E4E7",d:"#4A5A66",g:"أ"},{k:"الاستماع",c:"#9BBCAC",d:"#33614C",g:"س"},
+ {k:"الكتابة",c:"#CB96BA",d:"#7A3A69",g:"ك"},{k:"التحدث",c:"#B0B3D6",d:"#4B4F8C",g:"ح"},{k:"الخط",c:"#E0E4E7",d:"#4A5A66",g:"خ"},{k:"تقييم تشخيصي",c:"#D0DDC4",d:"#4C6335",g:"ت"}];
 const SK=Object.fromEntries(SKILLS.map((s,i)=>[s.k,{...s,i}]));
 const WEEK_LABEL={1:"الأسبوع الأول",2:"الأسبوع الثاني",3:"الأسبوع الثالث",4:"الأسبوع الرابع",5:"الأسبوع الخامس",6:"الأسبوع السادس",7:"الأسبوع السابع",8:"الأسبوع الثامن",9:"الأسبوع التاسع",10:"الأسبوع العاشر",11:"الأسبوع الحادي عشر",12:"الأسبوع الثاني عشر",13:"الأسبوع الثالث عشر",14:"الأسبوع الرابع عشر",R1:"مراجعة عامة على الوحدة الأولى",R2:"مراجعة عامة على الوحدة الثانية",R3:"مراجعة عامة على الوحدة الثالثة",RF:"مراجعة عامة على الفصل الدراسي"};
 const PERIOD_NAME={0:"المراجعة العامة",1:"الفترة الأولى",2:"الفترة الثانية",3:"الفترة الثالثة",4:"الفترة الرابعة"};
@@ -143,7 +144,7 @@ async function flush(){ if(!cloud||saving||!dirty)return; saving=true;dirty=fals
 
 /* ---------- UI helpers ---------- */
 function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
-function confetti(){ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return; const c=document.createElement("div");c.className="confetti";const cols=["#F4B400","#0D2C83","#C2410C","#0E7C7B","#8B3A8F","#3B7D23"];
+function confetti(){ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return; const c=document.createElement("div");c.className="confetti";const cols=["#CB96BA","#B0B3D6","#E0E4E7","#D0DDC4","#9BBCAC","#77A39A"];
  for(let i=0;i<70;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=cols[i%cols.length];p.style.animationDelay=Math.random()*.6+"s";p.style.animationDuration=1.2+Math.random()+"s";c.appendChild(p);} document.body.appendChild(c);setTimeout(()=>c.remove(),2600);}
 function modal(html,buttons){return new Promise(res=>{const bg=document.createElement("div");bg.className="modal-bg";bg.innerHTML=`<div class="modal" role="dialog" aria-modal="true">${html}<div class="row" style="margin-top:18px;justify-content:flex-start"></div></div>`;
  const row=$(".row",bg);buttons.forEach(([label,val,cls])=>{const b=document.createElement("button");b.className="btn "+(cls||"");b.textContent=label;b.onclick=()=>{bg.remove();res(val)};row.appendChild(b);});
@@ -153,7 +154,7 @@ function ring(p,size=54,stroke=6,col="var(--navy)"){const r=(size-stroke)/2,c=2*
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const fmtQ=s=>esc(s).replace(/\[([^\]]+)\]/g,"<u>$1</u>");
 function listenHTML(b){ if(!b.listen)return""; const t=PASSAGES[b.listen]; if(!t)return"";
- return `<details class="model listen" style="margin:12px 18px 0"><summary>🎧 نص الاستماع «سمر تطور نفسها» — من كتاب الطالب ص ١٤٦</summary><div class="rules"><button type="button" class="btn sm" data-speak="${b.listen}">▶ استمع إلى النص</button><button type="button" class="btn soft sm" data-stop="1">■ إيقاف</button><span class="muted" style="font-size:13px;align-self:center">يُفضَّل أن يقرأه المعلم أو ولي الأمر، ثم يجيب الطالب دون النظر إلى النص.</span></div><div class="mt">${esc(t)}</div></details>`;}
+ return `<details class="model listen" style="margin:12px 18px 0"><summary>🎧 نص الاستماع «سمر تطور نفسها» — من كتاب الطالب ص ١٤٦</summary><div class="rules"><button type="button" class="btn sm" data-speak="${b.listen}">▶ استمع إلى النص</button><button type="button" class="btn soft sm" data-stop="1">■ إيقاف</button><span class="muted" style="font-size:15.5px;align-self:center">يُفضَّل أن يقرأه المعلم أو ولي الأمر، ثم يجيب الطالب دون النظر إلى النص.</span></div><div class="mt">${esc(t)}</div></details>`;}
 function passageHTML(b){ let p=b.passage; if(!p)return""; if(p.startsWith("P_"))p=PASSAGES[p];
  return `<div style="margin:14px 18px 0;display:flex;justify-content:flex-end"><button type="button" class="readbtn" data-readp="${b.id}" title="اقرأ النص"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>${b.poem?"اقرأ الأبيات":"اقرأ النص"}</span></button></div>`+passageBody(b,p);}
 function passageBody(b,p){
@@ -185,7 +186,7 @@ const ICON={words:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
  exams:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>',
  progress:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg>'};
-const NAV=[["home","الصفحة الرئيسية","الرئيسية"],["weeks","التقييمات الأسبوعية","الأسبوعية"],["skills","التدريب حسب المهارة","المهارات"],["exams","الاختبارات","الاختبارات"],["progress","نتائجي وتقدمي","تقدمي"],["words","بنك الكلمات","الكلمات"],["key","دليل الإجابات","الإجابات"]];
+const NAV=[["home","الصفحة الرئيسية","الرئيسية"],["weeks","التقييمات الأسبوعية","الأسبوعية"],["skills","ذاكر لي","ذاكر لي"],["exams","الاختبارات","الاختبارات"],["progress","نتائجي وتقدمي","تقدمي"],["words","بنك الكلمات","الكلمات"],["key","دليل الإجابات","الإجابات"]];
 const mob=()=>matchMedia("(max-width:720px)").matches;
 function drawNav(cur){$("#nav").innerHTML=NAV.map(([h,l,s])=>`<a href="#${h}" class="${cur===h?"on":""}" ${cur===h?'aria-current="page"':""}>${ICON[h]}<span>${mob()?s:l}</span></a>`).join("");}
 let SESSION=null,TIMER=null;
@@ -194,9 +195,9 @@ let PREV_SESSION=null;
 function route(){ if(ROUTING)return; ROUTING=true; if(SESSION&&/^#study-/.test(location.hash))PREV_SESSION=SESSION; try{ const ae=document.activeElement; if(ae&&ae!==document.body&&ae.blur)ae.blur(); routeInner(); } finally { ROUTING=false; } }
 function routeInner(){ const h=(location.hash||"#home").slice(1); if(h!=="run"&&SESSION){if(SESSION.submitted&&h!=="home"&&window.malek)malek.goodbye();endSessionSilently();}
  const [r,arg]=(()=>{const m=h.match(/^([a-z]+)-?([\w-]*)$/i);return m?[m[1],m[2]]:["home",""]})();
- const navCur={study:"skills",notes:"skills",home:"home",weeks:"weeks",week:"weeks",skills:"skills",skill:"skills",lesson:"skills",exams:"exams",progress:"progress",key:"key",words:"words",run:SESSION?SESSION.nav:"home"}[r]||"home";
+ const navCur={study:"skills",notes:"skills",info:"skills",home:"home",weeks:"weeks",week:"weeks",skills:"skills",skill:"skills",lesson:"skills",exams:"exams",progress:"progress",key:"key",words:"words",run:SESSION?SESSION.nav:"home"}[r]||"home";
  drawNav(navCur); const app=$("#app"); window.scrollTo(0,0);
- const V={study:()=>vStudy(arg),notes:()=>vNotes(arg),home:vHome,weeks:vWeeks,week:()=>vWeek(arg),skills:vSkills,skill:()=>vSkill(+arg),lesson:()=>vLesson(+arg),exams:vExams,progress:vProgress,key:vKey,words:vWords,run:vRun}[r]||vHome;
+ const V={study:()=>vStudy(arg),notes:()=>vNotes(arg),info:()=>vInfo(arg),home:vHome,weeks:vWeeks,week:()=>vWeek(arg),skills:vSkills,skill:()=>vSkill(+arg),lesson:()=>vLesson(+arg),exams:vExams,progress:vProgress,key:vKey,words:vWords,run:vRun}[r]||vHome;
  if(r==="run"&&!SESSION){setTimeout(()=>{location.hash="#home";});return;}
  app.innerHTML=`<div class="view">${V()}</div>`; bindView(r,arg); }
 window.addEventListener("hashchange",route);
@@ -213,7 +214,7 @@ function vHome(){ const all=stats(ITEMS); const lastW=AVAILABLE_WEEKS.find(w=>{c
  <div class="hero-art" aria-hidden="true"><div class="glyphs"><span>ض</span><span>ع</span><span>ر</span><span>ب</span><span>ي</span><span>ة</span><span>ق</span><span>ل</span><span>م</span><span>ن</span><span>ح</span><span>و</span></div>
  <div class="big">لُغتي<br><em>هُوِيّتي</em></div><div class="sub">International Education Egypt</div></div></section>
  <div class="modes"><a class="mode a" href="#weeks"><span class="n">١</span><h3>التقييمات الأسبوعية</h3><p>حلّ كل أسبوع كما في الكتاب المطبوع: الفترات الأربع والمجموعات (أ، ب، ج) بالترتيب الأصلي.</p><span class="go">ادخل ←</span></a>
- <a class="mode b" href="#skills"><span class="n">٢</span><h3>التدريب حسب المهارة</h3><p>النحو، القراءة، النصوص، الإملاء… كل الأسئلة مجمّعة حسب الدرس من جميع الأسابيع.</p><span class="go">ادخل ←</span></a>
+ <a class="mode b" href="#skills"><span class="n">٢</span><h3>ذاكر لي</h3><p>النحو، القراءة، النصوص، الإملاء… كل الأسئلة مجمّعة حسب الدرس من جميع الأسابيع.</p><span class="go">ادخل ←</span></a>
  <a class="mode c" href="#exams"><span class="n">٣</span><h3>منشئ الامتحانات الذكي</h3><p>اختر الدروس وعدد الأسئلة والمدة، واحصل على امتحان من أسئلة الكتاب فقط.</p><span class="go">ادخل ←</span></a></div>
  <div class="panel"><h3>كيف تُصحَّح الإجابات؟</h3><p class="muted" style="margin:0">أسئلة الاختيار والترتيب والتصنيف تُصحح آليًّا. الإجابات المكتوبة تُعدّ صحيحة إذا احتوت على <b>الكلمات المفتاحية</b> للإجابة. أسئلة الإملاء تُصحح بدقة رسم الهمزة. أسئلة التعبير تُقبل إذا حققت عدد الكلمات المطلوب وتضمنت عناصر الموضوع، ويظهر بعدها نموذج كامل (≈٣٠٠ كلمة). البنود المعلّمة <span class="vflag">مراجعة المعلم</span> إجاباتها مقترحة ولا تدخل في الدرجة.</p></div>`;}
 
@@ -221,7 +222,7 @@ function weekCard(w){ const has=AVAILABLE_WEEKS.includes(wk(w)); const s=stats(w
  const isR=String(w).startsWith("R"); const per=PERIODS[w];
  if(!has)return `<div class="wk" style="opacity:.55" aria-disabled="true"><span class="num">${isR?"م":AR(w)}</span><span class="t">${label}</span>${per?`<ul>${per.slice(0,3).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}<span class="chip">قريبًا – الدفعة التالية</span></div>`;
  return `<a class="wk" href="#week-${String(w).toLowerCase()}"><span class="num">${isR?"م":AR(w)}</span><span class="t">${label}</span>${per?`<ul>${per.slice(0,3).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:'<ul><li>الاستماع · القراءة · النحو والإملاء · النص الشعري</li></ul>'}
- <div class="row" style="justify-content:space-between;font-size:13px;color:var(--ink2)"><span>${AR(s.att)} / ${AR(s.total)} سؤال</span><span>${AR(pct(s.att,s.total))}٪</span></div><div class="bar"><i style="width:${pct(s.att,s.total)}%"></i></div>${s.total&&s.att===s.total?'<span class="chip ok badge-done">مكتمل</span>':""}</a>`;}
+ <div class="row" style="justify-content:space-between;font-size:15.5px;color:var(--ink2)"><span>${AR(s.att)} / ${AR(s.total)} سؤال</span><span>${AR(pct(s.att,s.total))}٪</span></div><div class="bar"><i style="width:${pct(s.att,s.total)}%"></i></div>${s.total&&s.att===s.total?'<span class="chip ok badge-done">مكتمل</span>':""}</a>`;}
 function vWeeks(){ return `<div class="eyebrow">الوضع (أ)</div><h1>التقييمات الأسبوعية</h1><p class="muted">كل أسبوع بأسئلته وترتيبه الأصلي كما في الكتاب. جميع الأسابيع الأربعة عشر والمراجعات العامة متاحة.</p>
  ${UNITS.map(u=>`<div class="unit-h"><h2>${u.n}</h2><span>${u.t}</span></div><div class="grid">${u.weeks.map(weekCard).join("")}</div>`).join("")}`;}
 
@@ -239,19 +240,19 @@ function vWeek(arg){ const w=/^r/i.test(arg)?arg.toUpperCase():arg; if(!AVAILABL
 
 function vSkills(){ return `<div class="eyebrow">الوضع (ب)</div><h1>التدريب حسب المهارة</h1><p class="muted">كل أسئلة الأسابيع المتاحة مُعاد تنظيمها حسب المهارة والدرس. يبقى كل سؤال في القسم الذي ورد فيه في الكتاب، ويبقى كل نص مع أسئلته.</p>
  <div class="grid">${SKILLS.map((s,i)=>{const its=skillItems(s.k);const st=stats(its);const nl=LESSONS.filter(L=>L.sec===s.k).length;
-  return `<a class="sk" href="#skill-${i}" style="--c:${s.c}"><span class="ic">${s.g}</span><span style="flex:1"><b>${s.k}</b><span>${nl?AR(nl)+" درس/موضوع · "+AR(st.total)+" سؤال":"لا توجد أسئلة مستقلة في الأسابيع المتاحة"}</span>${st.total?`<div class="bar" style="margin-top:8px"><i style="width:${pct(st.att,st.total)}%;background:${s.c}"></i></div>`:""}</span></a>`;}).join("")}</div>`;}
+  return `<a class="sk" href="#skill-${i}" style="--c:${s.c};--cd:${s.d}"><span class="ic">${s.g}</span><span style="flex:1"><b>${s.k}</b><span>${nl?AR(nl)+" درس/موضوع · "+AR(st.total)+" سؤال":"لا توجد أسئلة مستقلة في الأسابيع المتاحة"}</span>${st.total?`<div class="bar" style="margin-top:8px"><i style="width:${pct(st.att,st.total)}%;background:${s.d}"></i></div>`:""}</span></a>`;}).join("")}</div>`;}
 
 function vSkill(i){ const s=SKILLS[i]; if(!s)return vSkills(); const Ls=LESSONS.filter(L=>L.sec===s.k);
  const note=s.k==="الأساليب اللغوية"?`<div class="empty">لا يحتوي كتاب التقييمات على قسم مستقل بعنوان «الأساليب اللغوية». أسئلة الأساليب الواردة داخل النصوص والقراءة تبقى في أقسامها الأصلية كما في الكتاب. </div>`:"";
- return `<div class="crumbs"><a href="#skills">التدريب حسب المهارة</a> / ${s.k}</div><div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1 style="color:${s.c}">${s.k}</h1><p class="muted" style="margin:0">${AR(Ls.length)} درس/موضوع من الأسابيع المتاحة</p></div>${Ls.length?`<button class="btn" data-start-skill="${i}" style="background:${s.c}">تدرّب على المهارة كاملة</button>`:""}</div>
- <div class="lesson-list" style="margin-top:16px">${Ls.map(L=>{const st=stats(L.items);return `<div class="lesson"><a class="lt plain" href="#lesson-${L.idx}"><b>${esc(L.lesson)}</b><span>${[...L.weeks].map(w=>WEEK_LABEL[w]).join("، ")} · ${AR(L.nScore)} سؤال يُصحح${L.items.some(x=>x.it.v)?" · بنود للمراجعة":""}</span></a>${studyBtn(L.lesson)}${ring(st.total?st.att/st.total:0,54,6,s.c)}</div>`;}).join("")}</div>${note}`;}
+ return `<div class="crumbs"><a href="#skills">التدريب حسب المهارة</a> / ${s.k}</div><div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1 style="color:${s.d}">${s.k}</h1><p class="muted" style="margin:0">${AR(Ls.length)} درس/موضوع من الأسابيع المتاحة</p></div>${Ls.length?`<button class="btn" data-start-skill="${i}" style="background:${s.c}">تدرّب على المهارة كاملة</button>`:""}</div>
+ <div class="lesson-list" style="margin-top:16px">${Ls.map(L=>{const st=stats(L.items);return `<div class="lesson"><a class="lt plain" href="#lesson-${L.idx}"><b>${esc(L.lesson)}</b><span>${[...L.weeks].map(w=>WEEK_LABEL[w]).join("، ")} · ${AR(L.nScore)} سؤال يُصحح${L.items.some(x=>x.it.v)?" · بنود للمراجعة":""}</span></a><span class="study-row">${infoBtn(L.lesson,"soft sm")}${studyBtn(L.lesson)}</span>${ring(st.total?st.att/st.total:0,54,6,s.d)}</div>`;}).join("")}</div>${note}`;}
 
 function vLesson(i){ const L=LESSONS[i]; if(!L)return vSkills(); const s=SK[L.sec]; const st=stats(L.items);
  return `<div class="crumbs"><a href="#skills">المهارات</a> / <a href="#skill-${s.i}">${s.k}</a> / ${esc(L.lesson)}</div>
  <h1>${esc(L.lesson)}</h1><p class="muted">${[...L.weeks].map(w=>WEEK_LABEL[w]).join("، ")} · ${AR(L.blocks.length)} نشاط/سؤال · ${AR(L.nScore)} بندًا يُصحح</p>
  <div class="kpis" style="margin:14px 0"><div class="kpi"><b>${AR(pct(st.att,st.total))}٪</b><span>الإنجاز</span></div><div class="kpi"><b>${AR(st.ok)}</b><span>صحيحة</span></div><div class="kpi"><b>${AR(st.bad)}</b><span>خاطئة</span></div><div class="kpi"><b>${st.acc==null?"—":AR(Math.round(st.acc*100))+"٪"}</b><span>الدقة</span></div></div>
- <div class="row">${studyBtn(L.lesson,false,true)}${notesBtn(L.lesson)}<button class="btn" data-start-lesson="${i}" data-mode="practice">تدريب</button><button class="btn soft" data-start-lesson="${i}" data-mode="learn">تعلّم مع الإجابات</button><button class="btn ghost" data-start-lesson="${i}" data-mode="test">اختبار الدرس</button></div>
- <h3 style="margin-top:22px">محتوى الدرس</h3><div class="lesson-list">${L.blocks.map(b=>`<div class="lesson"><span class="lt"><b>${esc(b.title)}</b><span>${WEEK_LABEL[b.w]} · ${PERIOD_NAME[b.p]}${b.grp?" · المجموعة ("+b.grp+")":""} · ${KIND_LABEL[b.kind]} · ص ${AR(b.page)}</span></span></div>`).join("")}</div>`;}
+ <div class="row">${studyBtn(L.lesson,false,true)}${infoBtn(L.lesson)}${notesBtn(L.lesson)}<button class="btn" data-start-lesson="${i}" data-mode="practice">تدريب</button><button class="btn soft" data-start-lesson="${i}" data-mode="learn">تعلّم مع الإجابات</button><button class="btn ghost" data-start-lesson="${i}" data-mode="test">اختبار الدرس</button></div>
+ ${mediaHTML(REV[revId(L.lesson)])}<h3 style="margin-top:22px">محتوى الدرس</h3><div class="lesson-list">${L.blocks.map(b=>`<div class="lesson"><span class="lt"><b>${esc(b.title)}</b><span>${WEEK_LABEL[b.w]} · ${PERIOD_NAME[b.p]}${b.grp?" · المجموعة ("+b.grp+")":""} · ${KIND_LABEL[b.kind]} · ص ${AR(b.page)}</span></span></div>`).join("")}</div>`;}
 
 /* ---------- بنك الكلمات: MCQs from the «ذاكر لي» vocab and plural tables of the reading, texts & listening lessons ----------
    Kept out of BANK/ITEMS so weeks, skills, exams and progress stay as in the book. Order is seeded, so saved answers keep matching. */
@@ -309,12 +310,12 @@ function vRun(){ const X=SESSION; const n=X.order.length;
      if(u.idx.some(j=>j>i))lastSub=it.sub; return;}
    if(!u.idx.includes(i))return; if(lastSub){inner+=`<div class="sub">${esc(lastSub)}</div>`;lastSub=null;}
    qn++; inner+=itemHTML(b,i,it,qn,n); });
-  return pre+`<article class="block" style="--c:${sk.c}" id="blk-${b.id}"><div class="block-h"><span class="tag"></span><div style="flex:1"><h3>${esc(b.title)}</h3><div class="meta"><span class="chip c" style="--c:${sk.c}">${b.sec}</span><span class="chip">${esc(b.lesson)}</span><span class="chip">${WEEK_LABEL[b.w]}${b.p?" · "+PERIOD_NAME[b.p]:""}${b.grp?" · مجموعة "+b.grp:""}</span>${b.page?`<span class="chip">ص ${AR(b.page)}</span>`:""}${studyBtn(b.lesson,true)}</div></div></div>${b.note?`<div class="note">${esc(b.note)}</div>`:""}${b.source?`<div class="note" style="background:#EEF2FC;color:var(--navy2)">${esc(b.source)}</div>`:""}${listenHTML(b)}${passageHTML(b)}<div class="items">${inner}</div></article>`;}).join("");
+  return pre+`<article class="block" style="--c:${sk.c};--cd:${sk.d}" id="blk-${b.id}"><div class="block-h"><span class="tag"></span><div style="flex:1"><h3>${esc(b.title)}</h3><div class="meta"><span class="chip c" style="--c:${sk.c};--cd:${sk.d}">${b.sec}</span><span class="chip">${esc(b.lesson)}</span><span class="chip">${WEEK_LABEL[b.w]}${b.p?" · "+PERIOD_NAME[b.p]:""}${b.grp?" · مجموعة "+b.grp:""}</span>${b.page?`<span class="chip">ص ${AR(b.page)}</span>`:""}${studyBtn(b.lesson,true)}</div></div></div>${b.note?`<div class="note">${esc(b.note)}</div>`:""}${b.source?`<div class="note" style="background:var(--warnbg);color:var(--navy2)">${esc(b.source)}</div>`:""}${listenHTML(b)}${passageHTML(b)}<div class="items">${inner}</div></article>`;}).join("");
  const modes=X.exam?"":`<div class="seg" role="tablist" aria-label="وضع الحل">${[["practice","تدريب"],["learn","تعلّم"],["test","اختبار"]].map(([m,l])=>`<button role="tab" aria-selected="${X.mode===m}" class="${X.mode===m?"on":""}" data-mode-switch="${m}">${l}</button>`).join("")}</div>`;
  return `<div class="sess-head"><div class="row" style="justify-content:space-between"><h2>${esc(X.title)}</h2><div class="row">${modes}<button class="btn soft sm no-print" type="button" onclick="print()">🖨️ طباعة</button></div></div>
   <div class="sess-meta"><span id="sessCount"></span><div class="bar navy"><i id="sessBar" style="width:0"></i></div>${X.duration?`<span class="timer" id="timer"></span>`:""}<span class="chip" id="modeChip"></span></div></div>
   ${X.mode==="test"&&!X.submitted?`<div class="alert">وضع الاختبار: لن تظهر الإجابات حتى تضغط «تسليم» في نهاية الصفحة.</div>`:""}
-  ${X.mode==="learn"?`<div class="alert" style="background:#EEF2FC;color:var(--navy2)">وضع التعلّم: تظهر الإجابة الصحيحة والشرح تحت كل سؤال.</div>`:""}
+  ${X.mode==="learn"?`<div class="alert" style="background:var(--warnbg);color:var(--navy2)">وضع التعلّم: تظهر الإجابة الصحيحة والشرح تحت كل سؤال.</div>`:""}
   ${body}<div id="resultsTop"></div>
   <div class="sess-foot">${X.mode==="test"&&!X.submitted?`<button class="btn gold" id="submitAll">تسليم ${X.exam?"الامتحان":"الاختبار"}</button>`:`<button class="btn" id="showResults">${X.submitted?"عرض النتائج":"إنهاء وعرض النتائج"}</button>`}<a class="btn soft" href="${X.back||"#home"}">خروج</a></div>`;}
 
@@ -329,13 +330,13 @@ function itemHTML(b,i,it,qn,n){ const key=b.id+"#"+i; const a=getA(key)||{}; con
    return `<label class="opt ${cls}"><input type="radio" name="r-${key}" value="${oi}" ${v===oi?"checked":""} ${dis} data-k="${key}" data-f="mcq"> <span>${esc(o)}</span></label>`;}).join("")}</div>`;break;}
   case"kw":ctl=`<input class="inp" data-k="${key}" data-f="kw" value="${esc(v||"")}" ${dis} placeholder="اكتب إجابتك هنا" ${it.st?'spellcheck="false"':""}>`;break;
   case"multi":ctl=`<div class="fields">${it.fields.map((f,fi)=>`<div><label for="f-${key}-${fi}">${esc(f.l)}</label><input id="f-${key}-${fi}" class="inp" data-k="${key}" data-f="multi" data-i="${fi}" value="${esc((v||[])[fi]||"")}" ${dis}></div>`).join("")}</div>`;break;
-  case"set":ctl=it.groups.map((g,gi)=>`<div style="margin-bottom:8px"><label style="font-weight:700;font-size:14.5px">${esc(g.l)} (${AR(g.n)})</label><div class="fields">${Array.from({length:g.n},(_,k)=>`<input class="inp" aria-label="${esc(g.l)} ${k+1}" data-k="${key}" data-f="set" data-g="${gi}" data-i="${k}" value="${esc(((v||[])[gi]||[])[k]||"")}" ${dis}>`).join("")}</div></div>`).join("");break;
-  case"pick":{const ws=it.q.split(/\s+/);const sel=new Set(v||[]);ctl=`<div class="muted" style="font-size:14px;margin-bottom:6px">اضغط على الكلمة المطلوبة:</div><div class="words">${ws.map((w,wi)=>{let c=sel.has(wi)?"sel":"";if(showFB){if(it.a.includes(wi))c+=" right";else if(sel.has(wi))c+=" wrong";}return `<button type="button" class="word ${c}" data-k="${key}" data-f="pick" data-i="${wi}" aria-pressed="${sel.has(wi)}" ${dis}>${esc(w)}</button>`}).join("")}</div>`;break;}
-  case"copy":ctl=`<div class="copybox">${esc(it.text)}</div><div class="muted" style="font-size:14px">اكتب العبارة في كراستك بخطي النسخ والرقعة، ثم اكتبها هنا كما هي للتحقق من الكلمات:</div><input class="inp" data-k="${key}" data-f="copy" value="${esc(v||"")}" ${dis}>`;break;
+  case"set":ctl=it.groups.map((g,gi)=>`<div style="margin-bottom:8px"><label style="font-weight:700;font-size:15.5px">${esc(g.l)} (${AR(g.n)})</label><div class="fields">${Array.from({length:g.n},(_,k)=>`<input class="inp" aria-label="${esc(g.l)} ${k+1}" data-k="${key}" data-f="set" data-g="${gi}" data-i="${k}" value="${esc(((v||[])[gi]||[])[k]||"")}" ${dis}>`).join("")}</div></div>`).join("");break;
+  case"pick":{const ws=it.q.split(/\s+/);const sel=new Set(v||[]);ctl=`<div class="muted" style="font-size:15.5px;margin-bottom:6px">اضغط على الكلمة المطلوبة:</div><div class="words">${ws.map((w,wi)=>{let c=sel.has(wi)?"sel":"";if(showFB){if(it.a.includes(wi))c+=" right";else if(sel.has(wi))c+=" wrong";}return `<button type="button" class="word ${c}" data-k="${key}" data-f="pick" data-i="${wi}" aria-pressed="${sel.has(wi)}" ${dis}>${esc(w)}</button>`}).join("")}</div>`;break;}
+  case"copy":ctl=`<div class="copybox">${esc(it.text)}</div><div class="muted" style="font-size:15.5px">اكتب العبارة في كراستك بخطي النسخ والرقعة، ثم اكتبها هنا كما هي للتحقق من الكلمات:</div><input class="inp" data-k="${key}" data-f="copy" value="${esc(v||"")}" ${dis}>`;break;
   case"essay":{const wc=wordsOf(v||"").length;ctl=`<textarea class="inp essay" data-k="${key}" data-f="essay" ${dis} placeholder="اكتب موضوعك هنا…">${esc(v||"")}</textarea><div class="wc"><span data-wc="${key}">${AR(wc)}</span> كلمة · المطلوب ${AR(it.min)}${it.max&&it.max<300?"–"+AR(it.max):"+"} كلمة على الأقل، مع تضمين عناصر الموضوع</div>`;break;}
-  case"order":{const cur=v||[];ctl=`<div class="order-pool">${it.opts.filter(o=>!cur.includes(o)).map(o=>`<button type="button" class="tok" data-k="${key}" data-f="order-add" data-o="${esc(o)}" ${dis}>${esc(o)}</button>`).join("")||'<span class="muted" style="font-size:14px">تم ترتيب الكل</span>'}</div><div class="order-line" aria-label="ترتيبك">${cur.map((o,oi)=>`<button type="button" class="tok ${showFB?(it.a[oi]===o?"right":"wrong"):""}" data-k="${key}" data-f="order-del" data-o="${esc(o)}" ${dis}><span class="k">${AR(oi+1)}</span>${esc(o)}</button>`).join("")||'<span class="muted" style="font-size:14px">اضغط على الحركات بالترتيب من الأقوى إلى الأضعف</span>'}</div>`;break;}
+  case"order":{const cur=v||[];ctl=`<div class="order-pool">${it.opts.filter(o=>!cur.includes(o)).map(o=>`<button type="button" class="tok" data-k="${key}" data-f="order-add" data-o="${esc(o)}" ${dis}>${esc(o)}</button>`).join("")||'<span class="muted" style="font-size:15.5px">تم ترتيب الكل</span>'}</div><div class="order-line" aria-label="ترتيبك">${cur.map((o,oi)=>`<button type="button" class="tok ${showFB?(it.a[oi]===o?"right":"wrong"):""}" data-k="${key}" data-f="order-del" data-o="${esc(o)}" ${dis}><span class="k">${AR(oi+1)}</span>${esc(o)}</button>`).join("")||'<span class="muted" style="font-size:15.5px">اضغط على الحركات بالترتيب من الأقوى إلى الأضعف</span>'}</div>`;break;}
   case"sort":{const cur=v||{};const pickedW=X.pickSort&&X.pickSort.k===key?X.pickSort.w:null;
-   ctl=`<div class="muted" style="font-size:14px;margin-bottom:6px">اضغط على الكلمة ثم على الخانة المناسبة (اضغط كلمة داخل خانة لإعادتها):</div><div class="sort-pool">${it.words.map((w,wi)=>cur[wi]==null?`<button type="button" class="tok ${pickedW===wi?"picked":""}" data-k="${key}" data-f="sort-pick" data-i="${wi}" ${dis}>${esc(w[0])}</button>`:"").join("")}</div>
+   ctl=`<div class="muted" style="font-size:15.5px;margin-bottom:6px">اضغط على الكلمة ثم على الخانة المناسبة (اضغط كلمة داخل خانة لإعادتها):</div><div class="sort-pool">${it.words.map((w,wi)=>cur[wi]==null?`<button type="button" class="tok ${pickedW===wi?"picked":""}" data-k="${key}" data-f="sort-pick" data-i="${wi}" ${dis}>${esc(w[0])}</button>`:"").join("")}</div>
    <div class="sort-cats">${it.cats.map((c,ci)=>`<div class="cat ${pickedW!=null?"target":""}" data-k="${key}" data-f="sort-drop" data-c="${ci}" role="button" tabindex="0" aria-label="${esc(c)}"><h4>${esc(c)}</h4>${it.words.map((w,wi)=>cur[wi]===ci?`<button type="button" class="tok ${showFB?(w[1]===ci?"right":"wrong"):""}" data-k="${key}" data-f="sort-back" data-i="${wi}" ${dis}>${esc(w[0])}</button>`:"").join("")}</div>`).join("")}</div>`;break;}
   case"blanks":{let k=0;ctl=`<div class="blanktxt">${esc(it.q).replace(/\{(\d)\}/g,(m,d)=>{const di=+d;const val=(v||[])[di]||"";const g=showFB?(val===it.a[di]?"right":"wrong"):"";return `<span class="blank"><select aria-label="الفراغ ${di+1}" data-k="${key}" data-f="blanks" data-i="${di}" ${dis} class="${g}"><option value="">……</option>${it.opts.map(o=>`<option ${val===o?"selected":""}>${esc(o)}</option>`).join("")}</select></span>`;})}</div>`;break;}
   case"teacher":ctl=`<div class="note" style="margin:0">${esc(it.ans)}</div>`;break;
@@ -396,7 +397,7 @@ function bindView(r,arg){
  if(r==="exams")bindExams();
  if(r==="progress")bindProgress();
  if(r==="key")bindKey();
- if(r==="study")bindStudy(arg);
+ if(r==="study"||r==="info")bindStudy(arg);
 }
 function bindRun(){ const X=SESSION; updateSessMeta(); const app=$("#app"); if(window.malek){if(X.submitted)malek.questionClosed();else malek.questionShown(X.started);}
  if(X.duration&&!X.submitted){const end=X.started+X.duration*60000;clearInterval(TIMER);const tick=()=>{const left=Math.max(0,end-Date.now());const t=$("#timer");if(t)t.textContent="⏱ "+AR(String(Math.floor(left/60000)).padStart(2,"0"))+":"+AR(String(Math.floor(left/1000)%60).padStart(2,"0"));if(left<=0){clearInterval(TIMER);toast("انتهى الوقت! تم تسليم الامتحان تلقائيًّا");submitAll(true);}};tick();TIMER=setInterval(tick,1000);}
@@ -444,7 +445,7 @@ function showResults(){const X=SESSION;const r=computeResults();const top=$("#re
  top.innerHTML=`<div class="panel" style="border-top:5px solid var(--gold)"><div class="ringwrap"><div class="big-ring">${ring(r.pct/100,150,14,r.pct>=50?"var(--ok)":"var(--bad)")}</div><div style="flex:1;min-width:220px"><div class="eyebrow">النتيجة</div><h2 style="margin:0">${lvl}</h2><p class="muted" style="margin:4px 0 0">الدرجة ${AR(r.ok)} من ${AR(r.total)} · الأسئلة المعلّمة «مراجعة المعلم» وأسئلة المعلم لا تدخل في الدرجة.</p></div></div>
  <div class="kpis" style="margin-top:14px"><div class="kpi"><b>${AR(r.pct)}٪</b><span>النسبة المئوية</span></div><div class="kpi"><b style="color:var(--ok)">${AR(r.ok)}</b><span>صحيحة</span></div><div class="kpi"><b style="color:var(--bad)">${AR(r.bad)}</b><span>خاطئة</span></div><div class="kpi"><b>${AR(r.unanswered)}</b><span>بدون إجابة</span></div></div>
  <div class="gen" style="margin-top:16px"><div><h3>الأداء حسب الدرس</h3><div class="hbars">${Object.entries(r.byLesson).map(([l,v])=>`<div class="hbar"><span title="${esc(l)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l)}</span><div class="bar"><i style="width:${pct(v.o,v.t)}%"></i></div><span>${AR(v.o)}/${AR(v.t)}</span></div>`).join("")}</div></div>
- <div><h3>الأداء حسب المهارة</h3><div class="hbars">${Object.entries(r.bySkill).map(([s,v])=>`<div class="hbar"><span>${s}</span><div class="bar"><i style="width:${pct(v.o,v.t)}%;background:${SK[s].c}"></i></div><span>${AR(v.o)}/${AR(v.t)}</span></div>`).join("")}</div></div></div>
+ <div><h3>الأداء حسب المهارة</h3><div class="hbars">${Object.entries(r.bySkill).map(([s,v])=>`<div class="hbar"><span>${s}</span><div class="bar"><i style="width:${pct(v.o,v.t)}%;background:${SK[s].d}"></i></div><span>${AR(v.o)}/${AR(v.t)}</span></div>`).join("")}</div></div></div>
  ${r.wrong.length?`<h3 style="margin-top:16px">أسئلة تحتاج إلى مراجعة (${AR(r.wrong.length)})</h3><div class="row">${r.wrong.slice(0,60).map(k=>`<button class="chip bad" style="border:0;cursor:pointer" data-jump="${k}">س ${AR(X.order.indexOf(k)+1)}</button>`).join("")}</div>`:`<p>لا توجد أخطاء — أحسنت!</p>`}
  <div class="row" style="margin-top:14px">${X.mode!=="test"||X.submitted?`<button class="btn" id="retakeBtn">إعادة المحاولة</button>`:""}<a class="btn soft" href="#progress">نتائجي وتقدمي</a></div></div>`;
  toast("📊 ظهرت النتيجة في آخر الصفحة");if(r.pct>=90)confetti(); if(window.malek){if(r.pct<50)malek.incorrect();else if(X.exam)malek.levelComplete();else malek.lessonComplete();}
@@ -472,10 +473,10 @@ function vExams(){ const G=GEN; const selArr=[...G.sel];
  const types=G.types?new Set([...G.types].filter(t=>typesAvail.has(t))):typesAvail;
  const units=genUnits(selArr,types);const max=units.reduce((s,u)=>s+u.n,0);
  const lessonsHTML=SKILLS.map(s=>{const Ls=LESSONS.filter(L=>L.sec===s.k&&(!G.q||L.lesson.includes(G.q)||s.k.includes(G.q)));if(!Ls.length)return"";const allOn=Ls.every(L=>G.sel.has(L.key));const some=Ls.some(L=>G.sel.has(L.key));
-  return `<details class="gsec" ${some||G.q?"open":""}><summary><span class="chip c" style="--c:${s.c}">${s.g}</span>${s.k}<small class="muted">(${AR(Ls.length)})</small><button class="btn soft sm" data-selskill="${s.i}" style="margin-inline-start:8px">${allOn?"إلغاء الكل":"اختيار الكل"}</button><span class="caret">‹</span></summary>
+  return `<details class="gsec" ${some||G.q?"open":""}><summary><span class="chip c" style="--c:${s.c};--cd:${s.d}">${s.g}</span>${s.k}<small class="muted">(${AR(Ls.length)})</small><button class="btn soft sm" data-selskill="${s.i}" style="margin-inline-start:8px">${allOn?"إلغاء الكل":"اختيار الكل"}</button><span class="caret">‹</span></summary>
   ${Ls.map(L=>`<label class="gl"><input type="checkbox" data-sel="${esc(L.key)}" ${G.sel.has(L.key)?"checked":""}><span class="lt">${esc(L.lesson)}<br><small>${s.k} · ${[...L.weeks].map(w=>WEEK_LABEL[w]).join("، ")}</small></span>${studyBtn(L.lesson,true)}<span class="chip">${AR(L.nScore)} سؤال</span></label>`).join("")}</details>`;}).join("");
  const wbOn=WORD_BANK.filter(L=>G.sel.has(L.key)).length;
- const wbHTML=`<details class="gsec" ${wbOn?"open":""}><summary><span class="chip c" style="--c:var(--navy)">ك</span>بنك الكلمات <small class="muted">(${AR(WORD_BANK.length)})</small><button class="btn soft sm" data-selwb style="margin-inline-start:8px">${wbOn===WORD_BANK.length?"إلغاء الكل":"اختيار الكل"}</button><span class="caret">‹</span></summary>
+ const wbHTML=`<details class="gsec" ${wbOn?"open":""}><summary><span class="chip c" style="--c:var(--bluebell);--cd:var(--navy)">ك</span>بنك الكلمات <small class="muted">(${AR(WORD_BANK.length)})</small><button class="btn soft sm" data-selwb style="margin-inline-start:8px">${wbOn===WORD_BANK.length?"إلغاء الكل":"اختيار الكل"}</button><span class="caret">‹</span></summary>
   ${WORD_BANK.map(L=>`<label class="gl"><input type="checkbox" data-sel="${L.key}" ${G.sel.has(L.key)?"checked":""}><span class="lt">${esc(L.title)}<br><small>بنك الكلمات · ${L.sec} · معاني الكلمات والمفرد والجمع</small></span><span class="chip">${AR(L.items.length)} سؤال</span></label>`).join("")}</details>`;
  const hist=S.exams.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>الامتحان</th><th>التاريخ</th><th>النتيجة</th><th></th></tr></thead><tbody>${S.exams.map(e=>`<tr><td><b>${esc(e.title)}</b><br><small class="muted">${AR(e.units.reduce((s,u)=>s+u.idx.length,0))} سؤال · ${AR(e.cfg.sel.length)} درس</small></td><td>${new Date(e.date).toLocaleDateString("ar-EG")}</td><td>${e.result?`<span class="chip ${e.result.pct>=50?"ok":"bad"}">${AR(e.result.pct)}٪</span>`:`<span class="chip">لم يكتمل · أجاب ${AR(Object.keys(e.answers||{}).length)}</span>`}</td><td><div class="row">${e.result?`<button class="btn soft sm" data-review="${e.id}">مراجعة الأخطاء</button>`:`<button class="btn gold sm" data-resume="${e.id}">أكمل الامتحان ←</button>`}<button class="btn sm" data-retake="${e.id}">إعادة</button><button class="btn ghost sm" data-regen="${e.id}">امتحان جديد بنفس الدروس</button></div></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">لا توجد امتحانات سابقة بعد.</div>`;
  const estimate=Math.ceil(pickUnits(units,Math.min(G.n,max),G.dist,false).reduce((s,u)=>s+u.min,0));
@@ -483,7 +484,7 @@ function vExams(){ const G=GEN; const selArr=[...G.sel];
  <div class="row" style="margin:10px 0 18px"><button class="btn gold" id="finalExam">الاختبار الشامل (كل الدروس المتاحة)</button></div>
  <div class="gen"><div><div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">١. اختر الدروس</h3><span class="chip" id="selCount">${AR(G.sel.size)} درس مختار</span></div>
   <div class="filters" style="margin-top:10px"><input id="lsearch" placeholder="ابحث باسم الدرس…" value="${esc(G.q)}" style="flex:1;min-width:160px"><button class="btn soft sm" id="selAll">اختيار الكل</button><button class="btn soft sm" id="selNone">مسح الاختيار</button></div>
-  <div class="row" style="margin-bottom:10px"><span class="muted" style="font-size:14px">اختيار حسب الأسبوع:</span>${AVAILABLE_WEEKS.map(w=>`<button class="btn soft sm" data-selweek="${w}">${/^R/.test(w)?({R1:"مراجعة الوحدة ١",R2:"مراجعة الوحدة ٢",R3:"مراجعة الوحدة ٣",RF:"مراجعة الفصل"})[w]:"أسبوع "+AR(w)}</button>`).join("")}</div>
+  <div class="row" style="margin-bottom:10px"><span class="muted" style="font-size:15.5px">اختيار حسب الأسبوع:</span>${AVAILABLE_WEEKS.map(w=>`<button class="btn soft sm" data-selweek="${w}">${/^R/.test(w)?({R1:"مراجعة الوحدة ١",R2:"مراجعة الوحدة ٢",R3:"مراجعة الوحدة ٣",RF:"مراجعة الفصل"})[w]:"أسبوع "+AR(w)}</button>`).join("")}</div>
   ${wbHTML}${lessonsHTML}</div></div>
  <div class="sticky-side"><div class="panel"><h3>٢. إعدادات الامتحان</h3>
   <div class="field"><label for="gTitle">عنوان الامتحان</label><input id="gTitle" class="inp" value="${esc(G.title)}" placeholder="مثال: امتحان النحو – الشهر الأول"></div>
@@ -491,11 +492,11 @@ function vExams(){ const G=GEN; const selArr=[...G.sel];
   <div class="field"><label for="gDist">توزيع الأسئلة على الدروس</label><select id="gDist" class="inp"><option value="balanced" ${G.dist==="balanced"?"selected":""}>متوازن بين الدروس المختارة</option><option value="book" ${G.dist==="book"?"selected":""}>حسب المتاح في كل درس</option></select></div>
   <div class="field"><label>أنواع الأسئلة (من الأنواع الموجودة في الكتاب)</label>${typesAvail.size?[...typesAvail].map(t=>`<label class="check"><input type="checkbox" data-type="${t}" ${types.has(t)?"checked":""}> ${TYPE_LABEL[t]}</label>`).join(""):'<span class="muted">اختر دروسًا أولًا</span>'}</div>
   <div class="field"><label for="gDur">مدة الامتحان بالدقائق <small class="muted">(٠ = بدون وقت)</small></label><input id="gDur" class="inp" type="number" min="0" max="240" value="${G.duration}"></div>
-  <div class="field"><label>مستوى الصعوبة</label><div class="muted" style="font-size:14px">غير متاح: الكتاب لا يصنّف أسئلته حسب الصعوبة، لذلك لا نضيف تصنيفًا غير موجود في المصدر.</div></div>
+  <div class="field"><label>مستوى الصعوبة</label><div class="muted" style="font-size:15.5px">غير متاح: الكتاب لا يصنّف أسئلته حسب الصعوبة، لذلك لا نضيف تصنيفًا غير موجود في المصدر.</div></div>
   <div class="field"><label class="check"><input type="checkbox" id="gRand" ${G.random?"checked":""}> ترتيب عشوائي للأسئلة</label><label class="check"><input type="checkbox" id="gShow" ${G.showAns?"checked":""}> إظهار الإجابات الصحيحة بعد التسليم</label></div>
   <div class="field"><label>نوع الامتحان</label><div class="seg" style="display:flex;flex-wrap:wrap">${[["practice","تدريبي: تصحيح فوري"],["formal","رسمي: بعد التسليم"],["revision","مراجعة: مع الإجابات"]].map(([m,l])=>`<button class="${G.mode===m?"on":""}" data-gmode="${m}">${l}</button>`).join("")}</div></div>
   <button class="btn gold" style="width:100%" id="preview" ${!G.sel.size||!max?"disabled":""}>معاينة الامتحان</button>
-  <p class="muted" style="font-size:13.5px;margin:8px 0 0">الوقت التقديري: ${AR(estimate)} دقيقة تقريبًا.</p></div></div></div>
+  <p class="muted" style="font-size:15.5px;margin:8px 0 0">الوقت التقديري: ${AR(estimate)} دقيقة تقريبًا.</p></div></div></div>
  <h2 style="margin-top:26px">سجل الامتحانات</h2>${hist}`;}
 function bindExams(){const G=GEN;const re=()=>{const y=scrollY;route();scrollTo(0,y);};
  $$("[data-sel]").forEach(c=>c.onchange=()=>{c.checked?G.sel.add(c.dataset.sel):G.sel.delete(c.dataset.sel);re();});
@@ -517,7 +518,7 @@ function bindExams(){const G=GEN;const re=()=>{const y=scrollY;route();scrollTo(
   const r=await modal(`<div class="eyebrow">معاينة الامتحان</div><h2>${esc(title)}</h2><div class="kpis" style="margin:10px 0"><div class="kpi"><b>${AR(real)}</b><span>سؤال</span></div><div class="kpi"><b>${AR(G.sel.size)}</b><span>درس</span></div><div class="kpi"><b>${AR(G.duration||est)}</b><span>${G.duration?"دقيقة (محددة)":"دقيقة تقديرية"}</span></div></div>
    ${real<G.n?`<div class="alert">تم اختيار ${AR(real)} سؤالًا لأن بعض النصوص تُعرض مع جميع أسئلتها ولا تُقسَّم، أو لأن المتاح أقل من المطلوب.</div>`:""}
    <div style="max-height:220px;overflow:auto"><table class="tbl"><thead><tr><th>الدرس</th><th>الأسئلة</th></tr></thead><tbody>${Object.entries(per).map(([l,c])=>`<tr><td>${esc(l)}</td><td>${AR(c)}</td></tr>`).join("")}</tbody></table></div>
-   <p class="muted" style="font-size:14px">النوع: ${({practice:"تدريبي",formal:"رسمي",revision:"مراجعة"})[G.mode]} · ${G.random?"ترتيب عشوائي":"بترتيب الكتاب"}</p>`,[["ابدأ الامتحان","go","gold"],["رجوع للتعديل",null,"ghost"]]);
+   <p class="muted" style="font-size:15.5px">النوع: ${({practice:"تدريبي",formal:"رسمي",revision:"مراجعة"})[G.mode]} · ${G.random?"ترتيب عشوائي":"بترتيب الكتاب"}</p>`,[["ابدأ الامتحان","go","gold"],["رجوع للتعديل",null,"ghost"]]);
   if(r==="go")launchExam({title,sel:new Set(G.sel),n:real,dist:G.dist,types:G.types,duration:G.duration,random:G.random,mode:G.mode,showAns:G.showAns},picked);};
  $$("[data-resume]").forEach(b=>b.onclick=()=>{const e=S.exams.find(x=>x.id===b.dataset.resume);openExam(e,{...e.cfg,sel:new Set(e.cfg.sel),types:e.cfg.types?new Set(e.cfg.types):null});});
  $$("[data-retake]").forEach(b=>b.onclick=()=>{const e=S.exams.find(x=>x.id===b.dataset.retake);const cfg={...e.cfg,sel:new Set(e.cfg.sel),types:e.cfg.types?new Set(e.cfg.types):null};launchExam(cfg,e.units);});
@@ -529,7 +530,7 @@ function bindExams(){const G=GEN;const re=()=>{const y=scrollY;route();scrollTo(
 /* ---------- progress ---------- */
 function vProgress(){ const all=stats(ITEMS); const flagged=ITEMS.filter(x=>x.it.v).length;
  const wkRows=AVAILABLE_WEEKS.map(w=>{const s=stats(weekItems(w));return `<div class="hbar"><span>${WEEK_LABEL[w]}</span><div class="bar"><i style="width:${pct(s.att,s.total)}%"></i></div><span>${AR(pct(s.att,s.total))}٪</span></div>`;}).join("");
- const skRows=SKILLS.filter(s=>skillItems(s.k).some(x=>scorable(x.it))).map(s=>{const st=stats(skillItems(s.k));return `<div class="hbar"><span>${s.k}</span><div class="bar"><i style="width:${st.att?pct(st.ok,st.att):0}%;background:${s.c}"></i></div><span>${st.att?AR(pct(st.ok,st.att))+"٪":"—"}</span></div>`;}).join("");
+ const skRows=SKILLS.filter(s=>skillItems(s.k).some(x=>scorable(x.it))).map(s=>{const st=stats(skillItems(s.k));return `<div class="hbar"><span>${s.k}</span><div class="bar"><i style="width:${st.att?pct(st.ok,st.att):0}%;background:${s.d}"></i></div><span>${st.att?AR(pct(st.ok,st.att))+"٪":"—"}</span></div>`;}).join("");
  const lRows=LESSONS.filter(L=>L.nScore).map(L=>{const st=stats(L.items);const status=st.att===st.total?'<span class="chip ok">مكتمل</span>':st.att?'<span class="chip warn">قيد التقدم</span>':'<span class="chip">لم يبدأ</span>';
   return `<tr><td><a href="#lesson-${L.idx}">${esc(L.lesson)}</a><br><small class="muted">${L.sec}</small></td><td>${AR(st.att)}/${AR(st.total)}</td><td style="color:var(--ok)">${AR(st.ok)}</td><td style="color:var(--bad)">${AR(st.bad)}</td><td>${st.acc==null?"—":AR(Math.round(st.acc*100))+"٪"}</td><td>${status}</td></tr>`;}).join("");
  const wrongKeys=ITEMS.filter(x=>scorable(x.it)&&S.ans[x.key]&&S.ans[x.key].done&&!S.ans[x.key].ok);
@@ -551,16 +552,18 @@ function vKey(){ const F=KEYF;const blocks=BANK.filter(b=>(!F.w||wk(b.w)===F.w)&
  return `<div class="eyebrow">للطالب وولي الأمر والمعلم</div><h1>دليل الإجابات</h1><p class="muted">كل سؤال بنصه الأصلي، والإجابة الصحيحة، والشرح أو القاعدة، ونماذج التعبير. فحص البيانات: ${AR(ITEMS.length)} بندًا · ${VALIDATION.length?`<span style="color:var(--bad)">${AR(VALIDATION.length)} ملاحظة</span>`:"لا أخطاء"} · ${AR(flagged.length)} بندًا يحتاج مراجعة المعلم.</p>
  <div class="filters"><select id="kW"><option value="">كل الأسابيع</option>${AVAILABLE_WEEKS.map(w=>`<option value="${w}" ${F.w===w?"selected":""}>${WEEK_LABEL[w]}</option>`).join("")}</select>
  <select id="kS"><option value="">كل المهارات</option>${SKILLS.filter(s=>BANK.some(b=>b.sec===s.k)).map(s=>`<option ${F.s===s.k?"selected":""}>${s.k}</option>`).join("")}</select><input id="kQ" placeholder="بحث في الأسئلة…" value="${esc(F.q)}" style="flex:1;min-width:180px"></div>
- ${blocks.length?blocks.map(b=>{const sk=SK[b.sec];return `<article class="block" style="--c:${sk.c}"><div class="block-h"><span class="tag"></span><div style="flex:1"><h3>${esc(b.title)}</h3><div class="meta"><span class="chip c" style="--c:${sk.c}">${b.sec}</span><span class="chip">${esc(b.lesson)}</span><span class="chip">${WEEK_LABEL[b.w]}${b.p?" · "+PERIOD_NAME[b.p]:""}${b.grp?" · مجموعة "+b.grp:""}</span><span class="chip">ص ${AR(b.page)}</span>${studyBtn(b.lesson,true)}</div></div></div>${b.note?`<div class="note">${esc(b.note)}</div>`:""}${b.source?`<div class="note" style="background:#EEF2FC;color:var(--navy2)">${esc(b.source)}</div>`:""}${listenHTML(b)}${passageHTML(b)}<div class="items">${b.items.map((it,i)=>it.t?`<div class="key-item"><div>${fmtQ(it.t==="blanks"?it.q.replace(/\{\d\}/g,"……"):it.q||"")}${it.t==="mcq"?` <span class="muted">(${it.opts.map(esc).join(" – ")})</span>`:""}${it.v?'<span class="vflag">مراجعة المعلم</span>':""}</div><div class="ka">✓ ${esc(answerText(it))}</div>${it.ex?`<div class="muted" style="font-size:15px">${esc(it.ex)}</div>`:""}${it.t==="essay"?modelHTML(it,false):""}</div>`:`<div class="sub">${esc(it.sub)}</div>`).join("")}</div></article>`;}).join(""):`<div class="empty">لا توجد نتائج.</div>`}`;}
+ ${blocks.length?blocks.map(b=>{const sk=SK[b.sec];return `<article class="block" style="--c:${sk.c};--cd:${sk.d}"><div class="block-h"><span class="tag"></span><div style="flex:1"><h3>${esc(b.title)}</h3><div class="meta"><span class="chip c" style="--c:${sk.c};--cd:${sk.d}">${b.sec}</span><span class="chip">${esc(b.lesson)}</span><span class="chip">${WEEK_LABEL[b.w]}${b.p?" · "+PERIOD_NAME[b.p]:""}${b.grp?" · مجموعة "+b.grp:""}</span><span class="chip">ص ${AR(b.page)}</span>${studyBtn(b.lesson,true)}</div></div></div>${b.note?`<div class="note">${esc(b.note)}</div>`:""}${b.source?`<div class="note" style="background:var(--warnbg);color:var(--navy2)">${esc(b.source)}</div>`:""}${listenHTML(b)}${passageHTML(b)}<div class="items">${b.items.map((it,i)=>it.t?`<div class="key-item"><div>${fmtQ(it.t==="blanks"?it.q.replace(/\{\d\}/g,"……"):it.q||"")}${it.t==="mcq"?` <span class="muted">(${it.opts.map(esc).join(" – ")})</span>`:""}${it.v?'<span class="vflag">مراجعة المعلم</span>':""}</div><div class="ka">✓ ${esc(answerText(it))}</div>${it.ex?`<div class="muted" style="font-size:15px">${esc(it.ex)}</div>`:""}${it.t==="essay"?modelHTML(it,false):""}</div>`:`<div class="sub">${esc(it.sub)}</div>`).join("")}</div></article>`;}).join(""):`<div class="empty">لا توجد نتائج.</div>`}`;}
 function bindKey(){const F=KEYF;const re=()=>{const y=scrollY;route();scrollTo(0,y);}; // filters re-render in place, the page stays where the student is
  $("#kW").onchange=e=>{F.w=e.target.value;re();};$("#kS").onchange=e=>{F.s=e.target.value;re();};const q=$("#kQ");q.oninput=()=>{clearTimeout(q._t);q._t=setTimeout(()=>{F.q=q.value.trim();re();const n=$("#kQ");n.focus({preventScroll:true});n.setSelectionRange(n.value.length,n.value.length);},400);};}
 
 /* ---------- read aloud (speech) ---------- */
-let SPK=null, VOICE=null;
-function pickVoice(){const sy=window.speechSynthesis;if(!sy)return null;const vs=sy.getVoices().filter(v=>/^ar/i.test(v.lang));
- return vs.find(v=>/eg/i.test(v.lang))||vs.find(v=>/google|natural|online/i.test(v.name))||vs[0]||null;}
-if(window.speechSynthesis){VOICE=pickVoice();speechSynthesis.onvoiceschanged=()=>{VOICE=pickVoice();};}
-const cleanSpeak=t=>String(t||"").replace(/\[|\]/g,"").replace(/\.{3,}|…+/g," فراغ ").replace(/\.\s*\./g,".").replace(/\*\*\*/g,"، ").replace(/[()«»"]/g," ").replace(/\s+/g," ").trim();
+/* one reader for the whole app: every button, the page button and the player bar go through Reader */
+const VOICE_CFG={rate:.85,pitch:1.05,segPause:350,chunkPause:120};
+const speechLang=t=>/[؀-ۿ]/.test(t)||!/[A-Za-z]/.test(t)?"ar":"en";
+/* natural/online voices first; then formal Arabic (ar-SA) before dialect voices. Never a voice of another language. */
+function pickVoice(lang,vs){const score=v=>(/natural|online/i.test(v.name)?4:/google/i.test(v.name)?3:0)+(/^(ar.SA|en.US)/i.test(v.lang)?2:0)+(/zariyah|aria|jenny|zira/i.test(v.name)?1:0);
+ return vs.filter(v=>v.lang.toLowerCase().startsWith(lang)).sort((x,y)=>score(y)-score(x))[0]||null;}
+const cleanSpeak=t=>String(t||"").replace(/\p{Extended_Pictographic}|️/gu," ").replace(/\[|\]/g,"").replace(/\.{3,}|…+/g," فراغ ").replace(/\.\s*\./g,".").replace(/\*\*\*/g,"، ").replace(/[←→–—·]/g,"، ").replace(/\s\/\s/g," أو ").replace(/[()«»"]/g," ").replace(/\s+/g," ").trim();
 function itemSpeech(key){const x=IT[key];const it=x.it;let t=[];
  if(it.t==="pick"){t.push("ضع خطًّا تحت الكلمة المطلوبة في الجملة: "+it.q);}
  else if(it.t==="blanks"){t.push(it.q.replace(/\{\d\}/g," فراغ "));t.push("الكلمات: "+it.opts.join("، "));}
@@ -572,26 +575,90 @@ function itemSpeech(key){const x=IT[key];const it=x.it;let t=[];
  if(it.t==="sort")t.push("الخانات: "+it.cats.join("، ")+". الكلمات: "+it.words.map(w=>w[0]).join("، "));
  if(it.t==="copy")t.push("اكتب: "+it.text);
  if(!it.q&&!t.length)t.push(x.b.title);
- return cleanSpeak(t.join(". "));}
-function stopSpeak(){if(window.malek)malek.setNarrationActive(document.body.classList.contains("malek-off"));try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){} if(SPK){SPK.classList.remove("on");SPK=null;}}
-function speak(text,btn){const sy=window.speechSynthesis;
- if(!sy||!window.SpeechSynthesisUtterance){toast("القراءة الصوتية غير متاحة على هذا الجهاز");return;}
- const same=SPK===btn; stopSpeak(); if(same)return;
- if(!VOICE)VOICE=pickVoice();
- const parts=text.match(/[^.؟!\n]+[.؟!\n]?/g)||[text]; // chunk: long utterances get cut on some browsers
- let i=0; SPK=btn; btn&&btn.classList.add("on"); if(window.malek)malek.setNarrationActive(true);
- const next=()=>{ if(SPK!==btn)return; if(i>=parts.length){stopSpeak();return;}
-  const u=new SpeechSynthesisUtterance(parts[i++].trim());u.lang=VOICE?VOICE.lang:"ar-EG";try{if(VOICE)u.voice=VOICE;}catch(e){}u.rate=.85;
-  u.onend=next; u.onerror=ev=>{ if(ev.error==="interrupted"||ev.error==="canceled")return; stopSpeak(); toast(VOICE?"تعذّر تشغيل الصوت":"لا يوجد صوت عربي مثبت على هذا الجهاز؛ يمكن إضافته من إعدادات الجهاز (تحويل النص إلى كلام)"); };
-  sy.speak(u); };
- if(!VOICE&&sy.getVoices().length)toast("لا يوجد صوت عربي على هذا الجهاز؛ قد تكون القراءة غير واضحة");
- next();}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-readq],[data-readp],[data-speak],[data-stop]");if(!b)return;e.preventDefault();e.stopPropagation();
- if(b.dataset.stop){stopSpeak();return;}
- if(b.dataset.readq){speak(itemSpeech(b.dataset.readq),b);return;}
- if(b.dataset.readp){const bl=BLOCK[b.dataset.readp];let p=bl.passage;if(p.startsWith("P_"))p=PASSAGES[p];speak(cleanSpeak(p.replace(/\n/g,". ")),b);return;}
- if(b.dataset.speak){speak(cleanSpeak(PASSAGES[b.dataset.speak]),b);}},true);
-window.addEventListener("hashchange",stopSpeak);
+ return t.map(x=>/[.؟?!:]$/.test(x.trim())?x.trim():x.trim()+".").join(" ");}
+/* what gets its own listen button; the outermost match wins */
+const RL_UNITS="[data-say],.poster h1,.ig-ask,.ig h2,.ig li,.ig dl>div,.ig tr,.ig>p,.ig-vs>div,.nb-head h1,.nb-idea,.nb-card h3,.nb-card li,.nb-card p,.nb-sticky,.nb-cmp,.nb-flow,.nb-poem,.mode,.sk,.wk,.lesson,.stat-row,.kpis,.bdg,.gl,.field>label,.fields label,.opt,.copybox,.note,.fb,.alert,.empty,.sub,.kind-h,.grp-h,.period-h,.passage,.model .mt,.key-item,.tbl tr,.hbar,h1,h2,h3,h4,#app p,.modal p";
+const RL_SECTION=".ig,.rsec,.nb-card,.block,.panel";
+const RL_SKIP="svg,.rl,.btn,.study-btn,.readbtn,.qn,.st,.n,.go,input,select,textarea,summary,[aria-hidden=true]";
+const RL_ICON='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+/* visible text of an element, with a stop between blocks so the voice pauses there */
+function rlText(el){if(el.dataset.say)return el.dataset.say;let out="";
+ (function walk(n){for(const c of n.childNodes){if(c.nodeType===3)out+=c.textContent.replace(/\s+/g," ");
+   else if(c.nodeType===1&&!c.matches(RL_SKIP)&&c.checkVisibility()){const inline=c.tagName==="BR"?false:/^inline/.test(getComputedStyle(c).display)&&!/^(B|SPAN|EM|DT|TD)$/.test(c.tagName)||/^(MARK|U)$/.test(c.tagName);
+     if(inline)walk(c);else{out+="\n";walk(c);out+="\n";}}}})(el);
+ return out.split("\n").map(s=>s.trim()).filter(Boolean).reduce((t,s)=>t+(!t?"":/[.؟?!:؛،]$/.test(t)?" ":"، ")+s,"");}
+function rlSegs(root){const all=$$(RL_UNITS+",.item",root);const out=[];
+ all.forEach(el=>{if(!el.checkVisibility()||el.closest("[aria-hidden=true]"))return;
+  if(el.matches(".item")){out.push({el,text:itemSpeech(el.dataset.item)});return;}
+  const item=el.closest(".item");if(item&&!el.matches(".fb,.mt"))return;
+  const up=el.parentElement.closest(RL_UNITS);if(up&&root.contains(up)&&up!==root)return;
+  const text=rlText(el);if(text)out.push({el,text});});return out;}
+/* where the button sits: inside the last text box of the unit, so grid and card layouts keep their shape */
+function rlHost(el){if(el.tagName==="TR")return el.cells[0];
+ for(;;){const l=el.lastElementChild;if(!l||l.matches("svg"))return el;const s=getComputedStyle(el);
+  if(/^(DIV|P|DD|LABEL)$/.test(l.tagName)||/grid/.test(s.display)||(/flex/.test(s.display)&&s.flexDirection==="column"))el=l;else return el;}}
+function rlButton(el,label){const b=document.createElement("button");b.type="button";b.className="rl";b.innerHTML=RL_ICON;b.title="اسمع";b.setAttribute("aria-label",label);b._rl=el;return b;}
+function rlDecorate(){const view=$("#app .view");if(!view)return;
+ if(!$(".rl-page",view)){const bar=document.createElement("div");bar.className="rl-bar no-print";bar.innerHTML=`<button type="button" class="readbtn rl-page">${RL_ICON}<span>اقرأ الصفحة كلها</span></button>`;view.prepend(bar);}
+ $$(RL_UNITS).forEach(el=>{if(el.dataset.rl||el.closest("[aria-hidden=true]")||!el.closest("#app,.modal")||el.matches(".passage")||el.parentElement.closest(RL_UNITS))return;
+  const text=rlText(el);if(!text)return;el.dataset.rl="1";
+  const btn=rlButton(el,(el.matches("h2,h3")&&el.closest(RL_SECTION)?"اسمع القسم: ":"اسمع: ")+text.slice(0,60));
+  if(el.matches("a")){const w=document.createElement("div");w.className="rl-wrap";el.replaceWith(w);w.append(el,btn);} // a button cannot live inside a link
+  else if(el.matches(".lesson"))el.insertBefore(btn,el.children[1]||null);
+  else rlHost(el).append(btn);});}
+{let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;rlDecorate();});}).observe(document.body,{childList:true,subtree:true});}
+
+const Reader={segs:[],i:0,j:0,state:"idle",rate:VOICE_CFG.rate,btn:null,gen:0,
+ chunks(t){const out=[];String(t).split(/(?<=[.!؟?:؛\n])\s+/).forEach(s=>{s=s.trim();if(!s)return;while(s.length>180){let k=s.lastIndexOf("،",180);if(k<60)k=s.lastIndexOf(" ",180);if(k<1)k=180;out.push(s.slice(0,k+1).trim());s=s.slice(k+1).trim();}if(s)out.push(s);});return out;},
+ dock(){let d=$("#rlDock");if(d)return d;d=document.createElement("div");d.id="rlDock";d.className="rl-dock no-print";d.hidden=true;d.setAttribute("role","region");d.setAttribute("aria-label","القارئ الصوتي والنص المكتوب");
+  d.innerHTML=`<div class="rl-top"><b>📄 النص المقروء</b><span role="status" id="rlStat"></span><button type="button" class="rl-x" id="rlBig" aria-expanded="false">تكبير النص</button><button type="button" class="rl-x" id="rlClose" aria-label="إغلاق القارئ">✕</button></div>
+   <div class="rl-script" id="rlScript" tabindex="0" aria-label="النص المكتوب؛ اضغط على أي جملة لتبدأ القراءة منها"></div>
+   <div class="rl-ctl"><button type="button" class="btn gold sm" id="rlPlay"></button><button type="button" class="btn soft sm" id="rlStop">■ إيقاف</button><button type="button" class="btn soft sm" id="rlAgain">↺ إعادة</button><label>السرعة <select id="rlRate"><option value=".7">بطيئة</option><option value=".85" selected>هادئة</option><option value="1">عادية</option><option value="1.15">سريعة</option></select></label></div>`;
+  document.body.append(d);
+  $("#rlPlay").onclick=()=>this.toggle();$("#rlStop").onclick=()=>this.stop();$("#rlAgain").onclick=()=>this.play(this.segs,this.btn);$("#rlClose").onclick=()=>this.close();
+  $("#rlBig").onclick=e=>{const on=d.classList.toggle("big");e.target.textContent=on?"تصغير النص":"تكبير النص";e.target.setAttribute("aria-expanded",on);this.mark();};
+  $("#rlRate").onchange=e=>{this.rate=+e.target.value;if(this.state==="playing")this.from(this.i,this.j);};
+  $("#rlScript").onclick=e=>{const p=e.target.closest("[data-i]");if(p)this.from(+p.dataset.i,+p.dataset.j);};
+  return d;},
+ play(segs,btn){const list=segs.map(s=>({el:s.el,parts:s.parts||this.chunks(s.text)})).filter(s=>s.parts.length);this.stop();if(!list.length)return;
+  this.segs=list;this.btn=btn||null;const d=this.dock();d.hidden=false;document.body.classList.add("rl-open");
+  $("#rlScript").innerHTML=list.map((s,i)=>`<p>${s.parts.map((t,j)=>`<button type="button" class="rl-line" data-i="${i}" data-j="${j}">${esc(say(t))}</button>`).join(" ")}</p>`).join("");
+  this.from(0,0);},
+ from(i,j){const sy=window.speechSynthesis;this.cancel();$$("video").forEach(v=>v.pause());this.i=i;this.j=j;
+  if(!sy||!window.SpeechSynthesisUtterance){this.state="idle";this.ui();toast("القراءة الصوتية غير متاحة على هذا الجهاز، والنص مكتوب أمامك");return;}
+  this.state="playing";if(window.malek)malek.setNarrationActive(true);this.ui();this.timer=setTimeout(()=>this.next(),80);},
+ next(){if(this.state!=="playing")return;const s=this.segs[this.i];if(!s){this.stop();return;}this.ui();this.mark();
+  const text=cleanSpeak(s.parts[this.j]),g=this.gen;let ended=false;
+  const adv=()=>{if(ended||g!==this.gen||this.state!=="playing")return;ended=true;clearTimeout(this.wd);const last=this.j>=s.parts.length-1;if(last){this.i++;this.j=0;}else this.j++;this.timer=setTimeout(()=>this.next(),last?VOICE_CFG.segPause:VOICE_CFG.chunkPause);};
+  if(!/[\p{L}\p{N}]/u.test(text)){adv();return;}
+  const lang=speechLang(text),all=speechSynthesis.getVoices(),voice=pickVoice(lang,all);
+  if(lang==="ar"&&!voice&&all.length){this.stop();toast("لا يوجد صوت عربي على هذا الجهاز؛ أضِفه من إعدادات الجهاز (تحويل النص إلى كلام). النص مكتوب أمامك.");return;}
+  const u=this.u=new SpeechSynthesisUtterance(text);u.lang=voice?voice.lang:lang==="ar"?"ar-SA":"en-US";if(voice)u.voice=voice;u.rate=this.rate;u.pitch=VOICE_CFG.pitch;
+  u.onend=adv;u.onerror=ev=>{if(ev.error==="interrupted"||ev.error==="canceled"||g!==this.gen)return;this.stop();toast("تعذّر تشغيل الصوت، والنص مكتوب أمامك");};
+  // some browsers never fire onend
+  const watch=()=>{this.wd=setTimeout(()=>{if(ended||g!==this.gen)return;if(speechSynthesis.speaking)watch();else adv();},Math.max(6000,text.length*260/this.rate));};watch();
+  speechSynthesis.speak(u);},
+ cancel(){this.gen++;clearTimeout(this.wd);clearTimeout(this.timer);try{window.speechSynthesis&&speechSynthesis.cancel();}catch(_){}},
+ toggle(){if(this.state==="playing"){this.state="paused";this.cancel();this.ui();}else if(this.state==="paused")this.from(this.i,this.j);else if(this.segs.length)this.from(0,0);},
+ stop(){this.cancel();this.state="idle";$$(".reading").forEach(e=>e.classList.remove("reading"));if(window.malek)malek.setNarrationActive(document.body.classList.contains("malek-off"));this.ui();},
+ close(){this.stop();this.segs=[];this.btn=null;const d=$("#rlDock");if(d)d.hidden=true;document.body.classList.remove("rl-open");},
+ mark(){$$(".reading,.rl-line.now").forEach(e=>e.classList.remove("reading","now"));const s=this.segs[this.i];if(!s)return;
+  const line=$(`.rl-line[data-i="${this.i}"][data-j="${this.j}"]`),box=$("#rlScript");if(line){line.classList.add("now");box.scrollTop=line.offsetTop-box.offsetTop-8;}
+  if(s.el&&s.el.isConnected){s.el.classList.add("reading");const r=s.el.getBoundingClientRect();if(this.segs.length>1&&(r.top<120||r.bottom>innerHeight-260))s.el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}},
+ ui(){$$(".rl.on,.readbtn.on").forEach(b=>b.classList.remove("on","paused"));if(this.btn&&this.state!=="idle")this.btn.classList.add("on",...(this.state==="paused"?["paused"]:[]));
+  const p=$("#rlPlay");if(!p)return;p.textContent={playing:"⏸ إيقاف مؤقت",paused:"▶ استكمال",idle:"▶ اقرأ"}[this.state];$("#rlStop").disabled=this.state==="idle";
+  $("#rlStat").textContent={playing:"يقرأ الآن",paused:"متوقف مؤقتًا",idle:""}[this.state];}};
+document.addEventListener("click",e=>{const b=e.target.closest(".rl,.rl-page,[data-readq],[data-readp],[data-speak],[data-stop]");if(!b)return;e.preventDefault();e.stopPropagation();
+ if(b.dataset.stop){Reader.stop();return;}
+ if(Reader.btn===b&&Reader.state!=="idle"){Reader.toggle();return;}
+ const d=b.dataset;
+ if(d.readq)Reader.play([{el:b.closest(".item"),text:itemSpeech(d.readq)}],b);
+ else if(d.readp){let p=BLOCK[d.readp].passage;if(p.startsWith("P_"))p=PASSAGES[p];Reader.play(p.split("\n").map(t=>({el:b.closest(".block").querySelector(".passage"),text:t})),b);}
+ else if(d.speak)Reader.play(PASSAGES[d.speak].split("\n").map(t=>({el:b.closest(".listen"),text:t})),b);
+ else if(b.matches(".rl-page"))Reader.play(rlSegs($("#app")),b);
+ else{const el=b._rl,sec=el.matches("h2,h3")&&el.closest(RL_SECTION);Reader.play(sec?rlSegs(sec):[{el,text:rlText(el)}],b);}},true);
+window.addEventListener("pagehide",()=>Reader.cancel());
+window.addEventListener("hashchange",()=>Reader.close());
 
 
 /* ---------- «ذاكر لي» : revision sheets (source: student book) ---------- */
@@ -604,12 +671,13 @@ function studyBtn(lesson,small,big){const id=revId(lesson);if(!id)return"";
  return `<a class="study-btn ${small?"sm":""} ${big?"big":""} ${flag?"muted-s":""}" href="#study-${id}" title="ذاكر لي: ${esc(REV[id].title)}" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" width="${big?20:16}" height="${big?20:16}" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span>ذاكر لي</span></a>`;}
 const hl=t=>esc(t).replace(/\[([^\]]+)\]/g,'<mark>$1</mark>');
 const say=t=>String(t).replace(/[\[\]]/g,"");
+const vocabExtra=v=>[v.note?["المراد",v.note.replace(/^المرادُ?:\s*/,"")]:null,v.ant?["المضاد",v.ant]:null,v.pl?["الجمع",v.pl]:null,v.sing?["المفرد",v.sing]:null].filter(Boolean);
 function secHTML(x,i){const S=(t)=>`data-say="${esc(say(t))}"`;let body="",cls="";
  switch(x.type){
   case"idea":cls="span2 idea";body=`<p class="big-q" ${S(x.text)}>${hl(x.text)}</p>`;break;
   case"objectives":body=`<ul class="obj">${x.items.map(t=>`<li ${S(t)}>${hl(t)}</li>`).join("")}</ul>`;break;
   case"points":cls="span2";body=`<ol class="rpts">${x.items.map(t=>`<li ${S(t)}>${hl(t)}</li>`).join("")}</ol>`;break;
-  case"vocab":cls="span2";body=`<div class="vgrid">${x.items.map(v=>{const extra=[v.note?["المراد",v.note.replace(/^المرادُ?:\s*/,"")]:null,v.ant?["المضاد",v.ant]:null,v.pl?["الجمع",v.pl]:null,v.sing?["المفرد",v.sing]:null].filter(Boolean);
+  case"vocab":cls="span2";body=`<div class="vgrid">${x.items.map(v=>{const extra=vocabExtra(v);
     const t=`${v.w}: ${v.m}`+extra.map(e=>`، ${e[0]}: ${e[1]}`).join("");return `<div class="vcard" ${S(t)}><b>${esc(v.w)}</b><span>${esc(v.m)}</span>${extra.length?`<div class="vx">${extra.map(e=>`<i>${e[0]}: ${esc(e[1])}</i>`).join("")}</div>`:""}</div>`;}).join("")}</div>`;break;
   case"rule":cls="span2 rulebox";body=x.items.map(r=>`<div class="rule" ${S(r.k+": "+r.v)}><b>${esc(r.k)}</b><span>${hl(r.v)}</span></div>`).join("");break;
   case"cases":body=`<div class="cases">${x.items.map((c,ci)=>`<div class="case" ${S(c.t+". مثل: "+c.ex)}><span class="cn">${AR(ci+1)}</span><div><div>${hl(c.t)}</div><em>${esc(c.ex)}</em></div></div>`).join("")}</div>`;break;
@@ -632,19 +700,12 @@ function vStudy(id){const R=REV[id];if(!R)return `<div class="empty">لا توج
  const sk=SK[R.kind]||SK["النحو"]; const Ls=LESSONS.filter(L=>R.lessons.includes(L.lesson)); const n=Ls.reduce((a,L)=>a+L.nScore,0);
  const isFlag=R.sections.every(x=>x.type==="flag");
  return `<div class="crumbs"><a href="#skills">التدريب حسب المهارة</a> / ذاكر لي</div>
- <div class="rev" style="--c:${sk.c}">
-  <header class="rev-hero"><div class="rev-hero-in"><img src="assets/logo.png" alt="International Education Egypt" class="rev-logo"><div><div class="eyebrow" style="color:#fff;opacity:.85">ذاكر لي · ${esc(R.kind)}</div><h1 data-say="${esc(say(R.title))}">${esc(R.title)}</h1><div class="rev-src">📘 المصدر: ${esc(R.src)}</div></div><span class="rev-ico" aria-hidden="true">${R.icon||"📘"}</span></div>
-  ${isFlag?"":`<div class="player" id="player" role="region" aria-label="مشغل القراءة الصوتية">
-   <button class="btn gold pl-main" id="plMain"><span>🔊</span> اقرأ لي</button>
-   <button class="btn soft sm" id="plPause" disabled>⏸ إيقاف مؤقت</button>
-   <button class="btn soft sm" id="plResume" disabled>▶ استكمال</button>
-   <button class="btn soft sm" id="plStop" disabled>■ إيقاف</button>
-   <button class="btn soft sm" id="plRepeat">↺ إعادة</button>
-   <label class="pl-speed">السرعة <select id="plRate"><option value=".7">بطيئة</option><option value=".85" selected>عادية</option><option value="1">متوسطة</option><option value="1.15">سريعة</option></select></label>
-   <span class="pl-stat" id="plStat"></span></div>`}</header>
-  <div class="rgrid" id="sheet">${pairSecs(R.sections.map(secHTML))}</div>
+ <div class="rev" style="--c:${sk.c};--cd:${sk.d}">
+  <header class="rev-hero"><div class="rev-hero-in"><img src="assets/logo.png" alt="International Education Egypt" class="rev-logo"><div><div class="eyebrow" style="color:var(--ink)">ذاكر لي · ${esc(R.kind)}</div><h1 data-say="${esc(say(R.title))}">${esc(R.title)}</h1><div class="rev-src">📘 المصدر: ${esc(R.src)}</div></div><span class="rev-ico" aria-hidden="true">${R.icon||"📘"}</span></div>
+  </header>
+  ${mediaHTML(R)}<div class="rgrid" id="sheet">${pairSecs(R.sections.map(secHTML))}</div>
   <div class="rev-end"><div><h3 style="margin:0">جاهز؟ ابدأ حل التقييم</h3><p class="muted" style="margin:4px 0 0">${AR(n)} سؤالًا من كتاب التقييمات لهذا الدرس.</p></div>
-   <div class="row">${notesBtn(R.lessons[0],"soft")}${PREV_SESSION?`<button class="btn soft" id="backSess">العودة إلى ما كنت تحله</button>`:""}${Ls.length?`<button class="btn gold" id="startRev">ابدأ حل التقييم ←</button>`:""}</div></div>
+   <div class="row">${infoBtn(R.lessons[0])}${notesBtn(R.lessons[0],"soft")}${PREV_SESSION?`<button class="btn soft" id="backSess">العودة إلى ما كنت تحله</button>`:""}${Ls.length?`<button class="btn gold" id="startRev">ابدأ حل التقييم ←</button>`:""}</div></div>
   <div id="adminBox"></div>
  </div>`;}
 /* ---------- handwritten summary (sketchnote) built from the same «ذاكر لي» card ---------- */
@@ -674,47 +735,65 @@ function vNotes(id){const R=REV[id];if(!R||R.sections.every(x=>x.type==="flag"))
  <article class="notebook"><header class="nb-head"><span class="nb-ico" aria-hidden="true">${R.icon||"📘"}</span><h1><mark>${esc(R.title)}</mark></h1><small>${esc(R.kind)} · ${esc(R.src)}</small></header>
  ${idea?noteHTML(idea,-1):""}<div class="nb-grid">${R.sections.filter(x=>x!==idea).map(noteHTML).join("")}</div>
  <footer class="nb-foot">✍️ ملخصي · اللغة العربية · الصف السادس</footer></article>`;}
+/* ---------- infographic: the whole «ذاكر لي» card drawn as one poster, nothing shortened ---------- */
+const infoBtn=(lesson,cls)=>{const id=revId(lesson);return id&&!REV[id].sections.every(x=>x.type==="flag")?`<a class="btn ${cls||"soft"}" href="#info-${id}">🗺️ إنفوجرافيك</a>`:"";};
+/* «أ– جمع المعلومات» → marker «أ» + text; unmarked items are numbered, and a title that is only a number is the marker itself */
+const infoMark=(t,i)=>{const m=String(t).match(/^([٠-٩]+|[أ-ي]ـ?)– ?(.+)$/);return m?[m[1],m[2]]:/^[٠-٩]+$/.test(t)?[t,""]:[AR(i+1),t];};
+/* headline of a point = its [highlighted] words, or the label before «:» */
+function infoPoint(t){const k=[...t.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]);if(k.length)return `<li><b>${k.map(esc).join(" + ")}</b><p>${hl(t)}</p></li>`;
+ const m=t.match(/^([^:؛.،]{2,28}): ?(.+)$/);return m?`<li><b>${esc(m[1])}</b><p>${hl(m[2])}</p></li>`:`<li><p>${hl(t)}</p></li>`;}
+function infoSec(x){let b="";const h=x.h?`<h2>${esc(x.h)}</h2>`:"";
+ const lane=/^الكلمةُ وم/.test(x.h)?"ant":/^الكلمةُ وج/.test(x.h)?"pl":"";
+ switch(x.type){
+  case"idea":case"bio":case"note":b=`<p>${hl(x.text)}</p>`;break;
+  case"objectives":b=`<ul>${x.items.map(t=>`<li><label><input type="checkbox"><span>${hl(t)}</span></label></li>`).join("")}</ul>`;break;
+  case"points":b=`<ul>${x.items.map(infoPoint).join("")}</ul>`;break;
+  case"explain":b=x.items.map(t=>`<p>${hl(t)}</p>`).join("");break;
+  case"vocab":b=`<dl>${x.items.map(v=>`<div><dt>${esc(v.w)}</dt><dd>${esc(v.m)}${vocabExtra(v).map(e=>`<small>${e[0]}: ${esc(e[1])}</small>`).join("")}</dd></div>`).join("")}</dl>`;break;
+  case"rule":b=`<dl>${x.items.map(r=>`<div><dt>${esc(r.k)}</dt><dd>${hl(r.v)}</dd></div>`).join("")}</dl>`;break;
+  case"cases":b=`<ol>${x.items.map((c,i)=>{const[n,t]=infoMark(c.t,i);return `<li><i>${n}</i><p>${hl(t)}</p><em>${esc(c.ex)}</em></li>`;}).join("")}</ol>`;break;
+  case"steps":b=`<ol>${x.items.map((s,i)=>{const[n,t]=infoMark(s.t,i);return `<li><i>${n}</i><div>${t?`<b>${esc(t)}</b>`:""}<p>${hl(s.d)}</p></div></li>`;}).join("")}</ol>`;break;
+  case"stairs":b=`<ol class="${x.up?"up":"power"}">${x.items.map((t,i)=>`<li style="--i:${i};--n:${x.items.length}"><i>${AR(i+1)}</i>${esc(t)}</li>`).join("")}</ol>${x.foot?`<p>${hl(x.foot)}</p>`:""}`;break;
+  case"questions":b=`<ul>${x.items.map(q=>`<li>${hl(q)}</li>`).join("")}</ul>`;break;
+  case"compare":b=`<div class="ig-vs">${[x.a,x.b].map(s=>`<div><b>${esc(s.t)}</b><p>${esc(s.d)}</p></div>`).join("")}</div>`;break;
+  case"beauty":b=`<dl>${x.items.map(t=>`<div><dt>${esc(t.e)}</dt><dd>${hl(t.why)}</dd></div>`).join("")}</dl>`;break;
+  case"poem":b=x.lines.map(l=>`<p><span>${esc(l[0])}</span><span>${esc(l[1])}</span></p>`).join("");break;
+  case"text":b=`<dl>${x.parts.map(t=>`<div><dt>${esc(t.l)}</dt><dd>${hl(t.t)}</dd></div>`).join("")}</dl>`;break;
+  case"examples":b=lane?`<ul>${x.rows.map(r=>`<li><span class="sr">${esc(x.cols[0])}: </span><b>${hl(r[0])}</b><span class="sr">${esc(x.cols[1])}: </span><b>${hl(r[1])}</b></li>`).join("")}</ul>`
+   :`<table><thead><tr>${x.cols.map(c=>`<th scope="col"${c==="الخطأ"?` class="no"`:""}>${esc(c)}</th>`).join("")}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map((c,i)=>`<td data-c="${esc(x.cols[i])}">${hl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;break;
+  default:b=`<p>${hl(x.text||"")}</p>`;}
+ return `<section class="ig ig-${lane||x.type}">${h}${b}</section>`;}
+function infoPoster(R,sk){const top=R.sections[0].type==="idea"?R.sections[0]:null;const rest=R.sections.filter(x=>x!==top);
+ return `<article class="poster" style="--c:${sk.c};--cd:${sk.d}"><header class="ig-hero"><span class="ig-letter" aria-hidden="true">${sk.g}</span><div><small>${esc(R.kind)}</small><h1>${esc(R.title)}</h1><small>${esc(R.src)}</small></div><span class="ig-ico" aria-hidden="true">${R.icon||"📘"}</span>
+  ${top?`<div class="ig-ask"><b>${esc(top.h)}</b><p>${hl(top.text)}</p></div>`:""}</header>
+ ${rest.filter(x=>x.type!=="objectives").map(infoSec).join("")}${rest.filter(x=>x.type==="objectives").map(infoSec).join("")}</article>`;}
+function vInfo(id){const R=REV[id];if(!R||R.sections.every(x=>x.type==="flag"))return `<div class="empty">لا يوجد إنفوجرافيك لهذا الدرس؛ لأن كتاب الطالب لا يحتوي على شرح له. <a href="#skills">عودة</a></div>`;
+ return `<div class="crumbs no-print"><a href="#skills">ذاكر لي</a> / <a href="#study-${id}">${esc(R.title)}</a> / إنفوجرافيك</div>
+ <div class="row no-print" style="margin-bottom:12px"><button class="btn gold sm" type="button" onclick="print()">🖨️ طباعة الإنفوجرافيك</button><a class="btn soft sm" href="#study-${id}">📘 بطاقة المراجعة</a></div>
+ ${mediaHTML(R)}${infoPoster(R,SK[R.kind]||SK["النحو"])}
+ <div class="row no-print" style="margin-top:16px;justify-content:center"><button class="btn gold" id="startRev">ابدأ حل التقييم ←</button></div>`;}
+/* lesson video: R.video is an .mp4 path, its poster is the same name with .jpg */
+const videoHTML=R=>R&&R.video?`<section class="panel vid no-print"><h3>🎬 شاهد شرح الدرس</h3><video controls playsinline preload="none" poster="${R.video.replace(/\.mp4$/,".jpg")}" src="${R.video}" aria-label="فيديو شرح: ${esc(R.title)}"></video></section>`:"";
+/* picture infographics: R.pictures[].text is the text inside the image, for the reader and the script bar */
+const pictureHTML=R=>R&&R.pictures?`<section class="panel pic"><h3>🖼️ ${R.pictures.length>1?"القواعد في صور":"الدرس في صورة"}</h3>${R.pictures.map((p,i)=>`<figure data-say="${esc(p.text)}"><a href="${p.src}" target="_blank" rel="noopener" title="اضغط لتكبير الصورة"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="إنفوجرافيك مصور${R.pictures.length>1?" "+AR(i+1):""} لدرس ${esc(R.title)}؛ نصه متاح من زر اسمع"></a></figure>`).join("")}</section>`:"";
+const mediaHTML=R=>videoHTML(R)+pictureHTML(R);
+/* only one voice at a time: video, reader or Malek */
+document.addEventListener("play",e=>{if(e.target.matches("video")){Reader.close();if(window.malek)malek.setNarrationActive(true);}},true);
+["pause","ended"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.matches("video")&&window.malek&&Reader.state==="idle")malek.setNarrationActive(document.body.classList.contains("malek-off"));},true));
 function bindStudy(id){const R=REV[id];if(!R)return;
  const st=$("#startRev");if(st)st.onclick=()=>{const Ls=LESSONS.filter(L=>R.lessons.includes(L.lesson));const ord=Object.fromEntries(BANK.map((b,i)=>[b.id,i]));const bs=Ls.flatMap(L=>L.blocks).sort((a,b)=>ord[a.id]-ord[b.id]);PREV_SESSION=null;startSession({title:"تقييم: "+R.title,units:unitsFromBlocks(bs),mode:"practice",nav:"skills",back:"#study-"+id});};
  const bk=$("#backSess");if(bk)bk.onclick=()=>{const X=PREV_SESSION;PREV_SESSION=null;startSession(Object.assign({},X,{local:X.local}));};
- if($("#plMain"))Reader.bind();
  adminUI(id);}
-
-/* full-sheet reader: sequential segments, sentence chunks, highlight, pause/resume/stop/repeat/speed */
-const Reader={segs:[],i:0,j:0,state:"idle",rate:.85,
- chunks(t){const out=[];String(t).split(/(?<=[.!؟?:؛\n])\s+/).forEach(s=>{s=s.trim();if(!s)return;while(s.length>180){let k=s.lastIndexOf("،",180);if(k<60)k=s.lastIndexOf(" ",180);if(k<1)k=180;out.push(s.slice(0,k+1));s=s.slice(k+1).trim();}if(s)out.push(s);});return out;},
- bind(){const R=this;R.stop(true);R.segs=$$("#app [data-say]").map(el=>({el,parts:R.chunks(cleanSpeak(el.dataset.say))})).filter(s=>s.parts.length);
-  $("#plMain").onclick=()=>R.play(0);$("#plPause").onclick=()=>R.pause();$("#plResume").onclick=()=>R.resume();$("#plStop").onclick=()=>R.stop();$("#plRepeat").onclick=()=>R.play(0);
-  $("#plRate").onchange=e=>{R.rate=+e.target.value;if(R.state==="playing"){try{speechSynthesis.cancel();}catch(_){}setTimeout(()=>R.speakNext(),60);}};
-  R.segs.forEach((s,si)=>{s.el.addEventListener("dblclick",()=>R.play(si));});R.ui();},
- ui(){const st=this.state,set=(id,d)=>{const b=$("#"+id);if(b)b.disabled=d;};set("plPause",st!=="playing");set("plResume",st!=="paused");set("plStop",st==="idle");
-  const m=$("#plMain");if(m)m.classList.toggle("on",st==="playing");const s=$("#plStat");if(s)s.textContent=st==="idle"?"":`${st==="paused"?"متوقف مؤقتًا · ":""}الجزء ${AR(this.i+1)} من ${AR(this.segs.length)}`;},
- mark(){$$(".reading").forEach(e=>e.classList.remove("reading"));const s=this.segs[this.i];if(!s)return;s.el.classList.add("reading");},
- play(from){const sy=window.speechSynthesis;if(!sy||!window.SpeechSynthesisUtterance){toast("القراءة الصوتية غير متاحة على هذا الجهاز");return;}
-  stopSpeak();try{sy.cancel();}catch(_){} this.i=from||0;this.j=0;this.state="playing";this.gen=(this.gen||0)+1;this.ui();
-  if(!VOICE)VOICE=pickVoice(); if(!VOICE&&sy.getVoices().length)toast("لا يوجد صوت عربي مثبت على هذا الجهاز؛ أضِفه من إعدادات (تحويل النص إلى كلام) لقراءة أوضح");
-  setTimeout(()=>this.speakNext(),80);},
- speakNext(){const R=this;if(R.state!=="playing")return;const s=R.segs[R.i];if(!s){R.done();return;}R.mark();R.ui();
-  const g=R.gen;const u=new SpeechSynthesisUtterance(s.parts[R.j]);u.lang=VOICE?VOICE.lang:"ar-EG";try{if(VOICE)u.voice=VOICE;}catch(_){}u.rate=R.rate;
-  let ended=false;const adv=()=>{if(ended||g!==R.gen||R.state!=="playing")return;ended=true;clearTimeout(R.wd);R.j++;if(R.j>=s.parts.length){R.i++;R.j=0;}R.speakNext();};
-  u.onend=adv;u.onerror=ev=>{if(ev.error==="interrupted"||ev.error==="canceled")return;adv();};
-  clearTimeout(R.wd);R.wd=setTimeout(()=>{if(!ended&&g===R.gen&&R.state==="playing"&&!speechSynthesis.speaking)adv();},Math.max(6000,s.parts[R.j].length*260/R.rate));
-  try{speechSynthesis.speak(u);}catch(e){R.stop();toast("تعذّر تشغيل الصوت");}},
- pause(){if(this.state!=="playing")return;this.state="paused";this.gen++;clearTimeout(this.wd);try{speechSynthesis.cancel();}catch(_){}this.ui();},
- resume(){if(this.state!=="paused")return;this.state="playing";this.gen++;this.ui();setTimeout(()=>this.speakNext(),60);},
- stop(silent){this.state="idle";this.gen=(this.gen||0)+1;clearTimeout(this.wd);try{window.speechSynthesis&&speechSynthesis.cancel();}catch(_){}$$(".reading").forEach(e=>e.classList.remove("reading"));if(!silent)this.ui();},
- done(){this.state="idle";$$(".reading").forEach(e=>e.classList.remove("reading"));this.ui();toast("✓ انتهت قراءة المراجعة كاملة. ابدأ حل التقييم الآن!");}};
-window.addEventListener("hashchange",()=>Reader.stop(true));
 
 /* admin overrides: stored once in db (revisions/<id>), editable by Editors/Owner only */
 let ADMIN=false, REVDB=null; const REV_ORIG={};
 (async()=>{try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use("db");const user=await window.claude.use("user");if(!db)return;REVDB=db;
   try{ADMIN=!!(user&&await user.canEdit());}catch(e){}
   const snap=await db.collection("revisions").get();snap.docs.forEach(d=>{const v=d.data();if(v&&v.json&&REV[d.id]){try{const o=JSON.parse(v.json);REV_ORIG[d.id]=REV[d.id];REV[d.id]=Object.assign({},REV[d.id],o);REV[d.id].lessons=REV_ORIG[d.id].lessons;}catch(e){}}});
-  if(/^#study-/.test(location.hash)&&!SESSION)route();
+  if(/^#(study|info)-/.test(location.hash)&&!SESSION)route();
  }catch(e){}})();
 function adminUI(id){const box=$("#adminBox");if(!box||!ADMIN||!REVDB)return;const R=REV[id];
- box.innerHTML=`<details class="model" style="margin-top:16px"><summary>⚙ تعديل البطاقة (للمسؤول فقط)</summary><div style="padding:0 14px 14px"><p class="muted" style="font-size:14px">عدّل الأقسام (JSON) إذا تغيّر كتاب الطالب. يُحفظ التعديل مرة واحدة ويظهر لجميع الطلاب.</p><textarea class="inp" id="revJson" style="min-height:260px;direction:ltr;font-family:monospace;font-size:13px">${esc(JSON.stringify({title:R.title,src:R.src,sections:R.sections},null,1))}</textarea><div class="row" style="margin-top:8px"><button class="btn sm" id="revSave">حفظ</button>${REV_ORIG[id]?`<button class="btn ghost sm" id="revReset">استعادة النسخة الأصلية</button>`:""}</div></div></details>`;
+ box.innerHTML=`<details class="model" style="margin-top:16px"><summary>⚙ تعديل البطاقة (للمسؤول فقط)</summary><div style="padding:0 14px 14px"><p class="muted" style="font-size:15.5px">عدّل الأقسام (JSON) إذا تغيّر كتاب الطالب. يُحفظ التعديل مرة واحدة ويظهر لجميع الطلاب.</p><textarea class="inp" id="revJson" style="min-height:260px;direction:ltr;font-family:monospace;font-size:13px">${esc(JSON.stringify({title:R.title,src:R.src,sections:R.sections},null,1))}</textarea><div class="row" style="margin-top:8px"><button class="btn sm" id="revSave">حفظ</button>${REV_ORIG[id]?`<button class="btn ghost sm" id="revReset">استعادة النسخة الأصلية</button>`:""}</div></div></details>`;
  $("#revSave").onclick=async()=>{let o;try{o=JSON.parse($("#revJson").value);if(!Array.isArray(o.sections))throw 0;}catch(e){toast("صيغة غير صحيحة");return;}
   try{await REVDB.doc("revisions/"+id).set({json:JSON.stringify(o),at:Date.now()});if(!REV_ORIG[id])REV_ORIG[id]=REV[id];REV[id]=Object.assign({},REV[id],o);toast("تم الحفظ");route();}catch(e){toast("تعذّر الحفظ");}};
  const rr=$("#revReset");if(rr)rr.onclick=async()=>{try{await REVDB.doc("revisions/"+id).delete();REV[id]=REV_ORIG[id];delete REV_ORIG[id];toast("تمت الاستعادة");route();}catch(e){toast("تعذّر");}};}
