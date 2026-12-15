@@ -772,8 +772,8 @@ function vInfo(id){const R=REV[id];if(!R||R.sections.every(x=>x.type==="flag"))r
  <div class="row no-print" style="margin-bottom:12px"><button class="btn gold sm" type="button" onclick="print()">🖨️ طباعة الإنفوجرافيك</button><a class="btn soft sm" href="#study-${id}">📘 بطاقة المراجعة</a></div>
  ${mediaHTML(R)}${infoPoster(R,SK[R.kind]||SK["النحو"])}
  <div class="row no-print" style="margin-top:16px;justify-content:center"><button class="btn gold" id="startRev">ابدأ حل التقييم ←</button></div>`;}
-/* lesson video: R.video is an .mp4 path, its poster is the same name with .jpg */
-const videoHTML=R=>R&&R.video?`<section class="panel vid no-print"><h3>🎬 شاهد شرح الدرس</h3><video controls playsinline preload="none" poster="${R.video.replace(/\.mp4$/,".jpg")}" src="${R.video}" aria-label="فيديو شرح: ${esc(R.title)}"></video></section>`:"";
+/* lesson video: R.video is an .mp4 path, its poster is the same name with .jpg; shown 16:9 unless R.videoTall (a phone-style 9:16 video) */
+const videoHTML=R=>R&&R.video?`<section class="panel vid no-print"><h3>🎬 شاهد شرح الدرس</h3><video class="${R.videoTall?"tall":""}" controls playsinline preload="none" poster="${R.video.replace(/\.mp4$/,".jpg")}" src="${R.video}" aria-label="فيديو شرح: ${esc(R.title)}"></video></section>`:"";
 /* picture infographics: R.pictures[].text is the text inside the image, for the reader and the script bar */
 const pictureHTML=R=>R&&R.pictures?`<section class="panel pic"><h3>🖼️ ${R.pictures.length>1?"القواعد في صور":"الدرس في صورة"}</h3>${R.pictures.map((p,i)=>`<figure data-say="${esc(p.text)}"><a href="${p.src}" target="_blank" rel="noopener" title="اضغط لتكبير الصورة"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="إنفوجرافيك مصور${R.pictures.length>1?" "+AR(i+1):""} لدرس ${esc(R.title)}؛ نصه متاح من زر اسمع"></a></figure>`).join("")}</section>`:"";
 const mediaHTML=R=>videoHTML(R)+pictureHTML(R);
