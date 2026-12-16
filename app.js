@@ -776,7 +776,9 @@ function vInfo(id){const R=REV[id];if(!R||R.sections.every(x=>x.type==="flag"))r
 const videoHTML=R=>R&&R.video?`<section class="panel vid no-print"><h3>🎬 شاهد شرح الدرس</h3><video class="${R.videoTall?"tall":""}" controls playsinline preload="none" poster="${R.video.replace(/\.mp4$/,".jpg")}" src="${R.video}" aria-label="فيديو شرح: ${esc(R.title)}"></video></section>`:"";
 /* picture infographics: R.pictures[].text is the text inside the image, for the reader and the script bar */
 const pictureHTML=R=>R&&R.pictures?`<section class="panel pic"><h3>🖼️ ${R.pictures.length>1?"القواعد في صور":"الدرس في صورة"}</h3>${R.pictures.map((p,i)=>`<figure data-say="${esc(p.text)}"><a href="${p.src}" target="_blank" rel="noopener" title="اضغط لتكبير الصورة"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="إنفوجرافيك مصور${R.pictures.length>1?" "+AR(i+1):""} لدرس ${esc(R.title)}؛ نصه متاح من زر اسمع"></a></figure>`).join("")}</section>`:"";
-const mediaHTML=R=>videoHTML(R)+pictureHTML(R);
+/* whiteboard lesson: R.whiteboard is a self-contained page (drawings + recorded narration + quiz), opened in a new tab */
+const boardHTML=R=>R&&R.whiteboard?`<section class="panel vid no-print"><h3>🧑‍🏫 فيديو سبورة</h3><p class="muted" style="margin:0 0 12px">المدرس يشرح الدرس على السبورة خطوة بخطوة بالصوت والرسم، وفي الآخر ٣ أسئلة.</p><a class="btn gold" href="${R.whiteboard}" target="_blank" rel="noopener">▶️ فيديو سبورة</a></section>`:"";
+const mediaHTML=R=>videoHTML(R)+boardHTML(R)+pictureHTML(R);
 /* only one voice at a time: video, reader or Malek */
 document.addEventListener("play",e=>{if(e.target.matches("video")){Reader.close();if(window.malek)malek.setNarrationActive(true);}},true);
 ["pause","ended"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.matches("video")&&window.malek&&Reader.state==="idle")malek.setNarrationActive(document.body.classList.contains("malek-off"));},true));

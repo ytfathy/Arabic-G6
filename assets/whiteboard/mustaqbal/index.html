@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة إلى المستقبل – سبورة</title>
+<meta name="claude:search" content="درس «رحلة إلى المستقبل» للصف السادس الابتدائي مشروحًا على سبورة بيضاء: المعلم يكتب الكلمات المهمة ويرسم كل صورة خطوة بخطوة مع شرح مسجّل بصوت معلم بالعامية المصرية يتزامن مع الكتابة والرسم. تسع لوحات عن المنزل الذكي والحياة على القمر والمواصلات والطاقة والتقنيات والمفردات، ثم ثلاثة أسئلة فهم تُصحح فورًا. Whiteboard lesson, animated explainer, Arabic reading lesson.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#4b2a5c,#1a1020);--band:light-dark(#4b2a5c,#24152c);--onband:#fff;
+ --board:light-dark(#fbfaf5,#1f2b25);--grid:light-dark(#e9e6dc,#2a3a32);--frame:light-dark(#c9c3b4,#5b4a3a);
+ --ink:light-dark(#1d1b22,#f2efe4);--blue:light-dark(#1f5fd1,#8ec5ff);--red:light-dark(#d1352b,#ff8a80);--green:light-dark(#1f8a47,#8be39b);
+ --muted:light-dark(#5f5a66,#b9b2c4);--card:light-dark(#fff,#2a1c31);--accent:#f2b705}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+header{background:var(--band);color:var(--onband);padding:18px 16px 10px;text-align:center}
+header small{display:block;opacity:.85;font-size:14px}
+h1{font:700 clamp(32px,6vw,48px)/1.15 "Aref Ruqaa",serif;margin:2px 0 8px}
+.dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
+.dots button{width:30px;height:30px;border-radius:50%;border:2px solid #fff8;background:transparent;color:#fff;font:700 13px Cairo,sans-serif;cursor:pointer}
+.dots button.on{background:var(--accent);border-color:var(--accent);color:#2a1630}
+.dots button.done{background:#fff3}
+main{max-width:1100px;margin:0 auto;padding:14px 16px 28px}
+.wb{background:var(--board);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border:10px solid var(--frame);border-radius:14px;box-shadow:0 18px 40px #0005;padding:16px 18px 18px;min-height:480px}
+.wb h2{font:700 clamp(26px,4.4vw,38px)/1.2 "Aref Ruqaa",serif;color:var(--red);margin:0 0 8px}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;height:auto;display:block}
+svg .p{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+svg .p.r{stroke:var(--red)}svg .p.g{stroke:var(--green)}svg .p.k{stroke:var(--ink)}
+svg .p.on{stroke-dashoffset:0;transition:stroke-dashoffset 1s ease-in-out}
+svg .l{font:700 19px "Aref Ruqaa",serif;fill:var(--ink);opacity:0;text-anchor:middle}
+svg .l.r{fill:var(--red)}svg .l.g{fill:var(--green)}svg .l.b{fill:var(--blue)}
+svg .l.on{opacity:1;transition:opacity .6s}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.notes li{font-weight:700;font-size:18px;line-height:1.5;padding:4px 30px 4px 0;position:relative;clip-path:inset(0 0 0 100%)}
+.notes li::before{content:"";position:absolute;right:6px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.notes li.r{color:var(--red)}.notes li.g{color:var(--green)}.notes li.r::before{background:var(--red)}.notes li.g::before{background:var(--green)}
+.notes li.on{clip-path:inset(0 0 0 0);transition:clip-path 1.1s linear}
+table{width:100%;border-collapse:collapse;font-size:18px}
+th,td{padding:7px 10px;border-bottom:2px solid var(--grid);text-align:start}
+th{font:700 20px "Aref Ruqaa",serif;color:var(--red)}
+tbody tr{opacity:0}tbody tr.on{opacity:1;transition:opacity .7s}
+td:first-child{color:var(--blue);font-weight:800}
+.say{margin-top:14px;display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:14px;padding:12px 14px;color:var(--ink)}
+.say .face{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font:700 22px "Aref Ruqaa",serif;color:#2a1630}
+.say p{margin:0 0 4px;color:var(--muted);transition:color .4s}
+.say p.on{color:var(--ink)}
+.say p.now{color:var(--ink);font-weight:700}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+button.b{min-height:46px;padding:8px 18px;border-radius:12px;border:0;font:700 16px Cairo,sans-serif;cursor:pointer;background:#fff;color:#2a1630}
+button.b.main{background:var(--accent)}
+button.b:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.quiz{background:var(--board);border:10px solid var(--frame);border-radius:14px;padding:18px;color:var(--ink)}
+.quiz h2{font:700 34px "Aref Ruqaa",serif;color:var(--red);margin:0 0 6px}
+.q{margin:14px 0;padding:14px;border-radius:12px;background:var(--card)}
+.q h3{margin:0 0 10px;font-size:19px}
+.opts{display:grid;gap:8px}
+.opts button{min-height:46px;text-align:start;padding:8px 14px;border-radius:10px;border:2px solid var(--grid);background:transparent;color:var(--ink);font:600 16px Cairo,sans-serif;cursor:pointer}
+.opts button.ok{border-color:var(--green);color:var(--green)}
+.opts button.no{border-color:var(--red);color:var(--red)}
+.fb{margin-top:8px;font-weight:700}.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.fb button{margin-inline-start:8px}
+.score{text-align:center;font:700 26px "Aref Ruqaa",serif;margin-top:16px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){svg .p.on,.notes li.on,tbody tr.on,svg .l.on{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <small>اللغة العربية · الصف السادس الابتدائي · الوحدة الثالثة: العلم والخيال والمستقبل · الدرس الثالث: القراءة</small>
+ <h1>رحلة إلى المستقبل</h1>
+ <nav class="dots" id="dots" aria-label="اللوحات"></nav>
+</header>
+<main>
+ <section id="boardView">
+  <div class="wb" id="wb" aria-live="polite"></div>
+  <div class="say" id="say"><div class="face" aria-hidden="true">م</div><div id="lines"></div></div>
+  <div class="ctl">
+   <button class="b" id="prev" type="button">→ السابق</button>
+   <button class="b" id="redo" type="button">↺ أعد الرسم</button>
+   <button class="b" id="read" type="button" aria-pressed="false">🔊 اسمع الشرح</button>
+   <button class="b main" id="next" type="button">التالي ←</button>
+  </div>
+ </section>
+ <section id="quizView" class="quiz" hidden>
+  <h2>يلا نختبر فهمنا</h2>
+  <div id="qs"></div>
+  <div class="score" id="score" hidden></div>
+  <div class="ctl"><button class="b" id="back" type="button">→ ارجع للسبورة</button></div>
+ </section>
+</main>
+<script>
+{
+/* drawing helpers: s = which narration sentence draws it, c = colour class */
+const P=(d,s,c='')=>`<path class="p ${c}" pathLength="1" data-s="${s}" d="${d}"/>`;
+const C=(x,y,r,s,c='')=>P(`M${x+r} ${y}a${r} ${r} 0 1 0 ${-2*r} 0a${r} ${r} 0 1 0 ${2*r} 0`,s,c);
+const R=(x,y,w,h,s,c='')=>P(`M${x} ${y}h${w}v${h}h${-w}z`,s,c);
+const T=(x,y,t,s,c='')=>`<text class="l ${c}" x="${x}" y="${y}" data-s="${s}">${t}</text>`;
+const arrow=(x1,y,x2,s,c='')=>P(`M${x1} ${y}H${x2}m${x2<x1?10:-10} -7l${x2<x1?-10:10} 7l${x2<x1?10:-10} 7`,s,c);
+
+const B=[
+{t:"رحلة إلى المستقبل",
+ say:["تخيّل معايا كده: بيتك وعربيتك ومدرستك هيبقى شكلهم إيه بعد خمسين سنة؟",
+  "النهارده هنقرا درس «رحلة إلى المستقبل» من الوحدة التالتة: العلم والخيال والمستقبل.",
+  "النص بيتخيّل الحياة في المستقبل، وإزاي العلم والخيال والاختراعات ممكن تغيّر حياة الإنسان وتحل مشكلات البيئة والمواصلات.",
+  "والفكرة المهمة: إن أفكار المستقبل تبدأ بخيال الإنسان اليوم."],
+ notes:[["الفكرة العامة",1,"r"],["العلم + الخيال + الاختراعات",2],["تغيّر حياة الإنسان",2],["تحل مشكلات البيئة والمواصلات",2],["أفكار المستقبل تبدأ بخيال الإنسان اليوم",3,"g"]],
+ svg:C(95,85,42,0)+R(78,128,34,22,0)+P("M84 150h22",0)+P("M95 30v-14M50 50l-11-9M140 50l11-9M40 88h-14M150 88h14",0,"r")+T(95,93,"خيال",2,"r")
+  +arrow(150,100,215,2)+R(225,120,32,95,3)+R(262,80,36,135,3)+R(303,105,30,110,3)+P("M338 215v-55a25 25 0 0 1 50 0v55",3)+P("M215 215h180",3,"k")
+  +P("M240 60c20-18 40-18 60 0",3)+T(305,238,"المستقبل",3,"b")},
+{t:"١. المنزل الذكي",
+ say:["أول صورة من صور الحياة في المستقبل: المنزل الذكي.",
+  "تخيّل جدران ذكية تقيس المشاعر، وتعرض خلفيات وصورًا تناسب الحالة النفسية.",
+  "وكمان ملابس ذكية تغيّر ألوانها حسب الرغبة، والبيت عنده إمكانية الإصلاح الذاتي.",
+  "وفيه منبهات صحية تتابع الحالة الصحية وتكتشف الفيروسات."],
+ notes:[["جدران ذكية تقيس المشاعر وتعرض خلفيات وصورًا تناسب الحالة النفسية",1],["ملابس ذكية تغير ألوانها حسب الرغبة",2],["إمكانية الإصلاح الذاتي",2],["منبهات صحية تتابع الحالة الصحية وتكتشف الفيروسات",3,"r"]],
+ svg:P("M40 112L190 30L340 112",0)+R(60,112,260,112,0)+P("M172 20c12-10 24-10 36 0M180 10c6-5 14-5 20 0",0)
+  +R(85,135,100,62,1)+P("M135 182c-26-18-22-34-10-34c6 0 10 6 10 8c0-2 4-8 10-8c12 0 16 16-10 34",1,"r")+T(135,218,"جدار ذكي",1)
+  +P("M222 140l20-10h22l20 10l-10 18l-10-5v45h-42v-45l-10 5z",2)+T(253,218,"ملابس ذكية",2)
+  +P("M330 176h12l7-16l9 32l7-16h12",3,"r")+T(355,212,"منبه صحي",3,"r")},
+{t:"٢. الحياة على القمر",
+ say:["الصورة التانية: الحياة على القمر.",
+  "الإنسان هيبني بيت جديد على سطح القمر،",
+  "ويحوّل بيئته إلى بيئة صالحة لحياة الإنسان.",
+  "والوصول إليه هيبقى يسيرًا، يعني سهلًا، في ساعات معدودة، بوسائل سفر آمنة عبر الكواكب."],
+ notes:[["بناء بيت جديد على سطح القمر",1],["تحويل بيئته إلى بيئة صالحة لحياة الإنسان",2,"g"],["الوصول إليه يسيرًا في ساعات معدودة",3],["وسائل سفر آمنة عبر الكواكب",3]],
+ svg:C(70,62,36,0)+P("M45 50c12 4 18-6 30 2s14 12 26 6M50 80c10-6 20 4 30-2",0,"g")+T(70,120,"الأرض",0,"b")
+  +P("M10 225Q200 160 390 225",0,"k")+P("M120 205a14 5 0 1 0 28 0a14 5 0 1 0 -28 0",0,"k")
+  +P("M225 202a60 60 0 0 1 120 0z",1)+P("M285 142v60M245 170h80",1)+P("M275 202v-22h20v22",1)+T(285,232,"بيت على القمر",1)
+  +P("M300 190c0-14 8-22 20-24c-2 12-8 20-20 24z",2,"g")+T(300,128,"بيئة صالحة",2,"g")
+  +P("M106 70C170 40 230 70 250 130",3,"r")+P("M240 122l10 8l3-13",3,"r")+T(190,60,"ساعات معدودة",3,"r")},
+{t:"٣. المواصلات",
+ say:["الصورة التالتة: المواصلات.",
+  "عندنا النهارده مشكلة كبيرة: ازدحام الشوارع.",
+  "النص اتخيّل سيارات تطير في طبقات متعددة، بدلًا من ازدحام الشوارع،",
+  "وده حل لمشكلات المرور."],
+ notes:[["المشكلة: ازدحام الشوارع",1,"r"],["سيارات تطير في طبقات متعددة",2],["بدلًا من ازدحام الشوارع",2],["لحل مشكلات المرور",3,"g"]],
+ svg:P("M15 212H385",0,"k")+[30,85,140,195,250,305].map(x=>R(x,190,44,20,1,"r")).join("")+T(200,236,"ازدحام",1,"r")
+  +P("M15 150H385",2,"k")+P("M15 92H385",2,"k")
+  +P("M60 140c4-14 14-20 30-20h30c14 0 22 8 26 20zM50 140h104",2)+P("M40 130h-20M44 136h-26",2)
+  +P("M230 82c4-14 14-20 30-20h30c14 0 22 8 26 20zM220 82h104",2)+P("M210 72h-20M214 78h-26",2)
+  +T(360,142,"طبقة ١",2,"b")+T(360,84,"طبقة ٢",2,"b")+P("M180 32l12 12l24-26",3,"g")+T(110,40,"حل لمشكلات المرور",3,"g")},
+{t:"٤. الطاقة والبيئة",
+ say:["الصورة الرابعة: الطاقة والبيئة.",
+  "في المستقبل هنستخدم الطاقة الشمسية النظيفة والمتجددة،",
+  "بدلًا من مصادر الطاقة اللي كادت تنفد، يعني قربت تخلص.",
+  "والنتيجة: تقليل الأدخنة والتلوث، وعودة الهواء نقيًا والطبيعة إلى نقائها."],
+ notes:[["استخدام الطاقة الشمسية النظيفة والمتجددة",1],["بدلًا من مصادر الطاقة التي كادت تنفد",2],["تقليل الأدخنة والتلوث",3],["عودة الهواء نقيًا والطبيعة إلى نقائها",3,"g"]],
+ svg:C(335,50,26,1,"r")+P("M335 12v-10M372 50h10M298 50h-10M362 24l7-7M308 24l-7-7",1,"r")
+  +P("M200 200L245 130H375L330 200Z",1)+P("M222 165H353M245 130l-22 70M288 130l-22 70M332 130l-22 70",1)+P("M285 200v20M260 220h50",1)+T(290,118,"طاقة شمسية",1,"b")
+  +P("M20 215v-80l35 20v-20l35 20v-40h25v100z",2,"k")+P("M102 95c-10-10 6-18-2-28c-6-8 8-16 2-24",2,"k")+T(65,238,"طاقة تنفد",2)
+  +P("M78 40l50 60M128 40l-50 60",3,"r")+P("M160 70c10-30 40-40 60-30c-6 26-30 40-60 30zM160 70l40-24",3,"g")+T(190,100,"هواء نقي",3,"g")},
+{t:"٥. التقنيات اليومية",
+ say:["الصورة الخامسة: التقنيات اليومية.",
+  "تخيّل وجود جهاز صغير في كل مكان، يغيّر وجه العالم.",
+  "والتكنولوجيا هتساعد الإنسان في حياته."],
+ notes:[["وجود جهاز صغير في كل مكان",1],["يغيّر وجه العالم",1],["التكنولوجيا تساعد الإنسان في حياته",2,"g"]],
+ svg:R(255,40,40,30,0)+R(255,170,40,30,0)+P("M245 70h60a10 10 0 0 1 10 10v80a10 10 0 0 1-10 10h-60a10 10 0 0 1-10-10v-80a10 10 0 0 1 10-10z",0)
+  +P("M243 122h14l7-16l10 32l7-16h14",1,"r")+T(275,225,"جهاز صغير",1)
+  +C(110,110,55,1)+P("M55 110h110M110 55c-28 30-28 80 0 110M110 55c28 30 28 80 0 110",1)+P("M225 110h-50m10-7l-10 7l10 7",1)+T(110,190,"وجه العالم",1)
+  +C(360,95,10,2,"k")+P("M360 105v40M360 120l-16 10M360 120l16 10M360 145l-12 24M360 145l12 24",2,"k")+P("M338 60l8 8l16-16",2,"g")+T(355,195,"الإنسان",2,"g")},
+{t:"من الخيال إلى الواقع",
+ say:["النص بيوضّح إن أشياء كانت تبدو مستحيلة أصبحت واقعًا.",
+  "فالهواتف والسيارة والطائرة بدأت يومًا كفكرة أو خيال.",
+  "وكل فكرة عظيمة تبدأ بخيال وشجاعة.",
+  "وقد يصبح أي شخص سببًا في تغيير العالم إذا فكّر وابتكر ولم يتوقف عن الحلم."],
+ notes:[["أشياء كانت تبدو مستحيلة أصبحت واقعًا",0],["الهواتف والسيارة والطائرة بدأت يومًا كفكرة أو خيال",1],["كل فكرة عظيمة تبدأ بخيال وشجاعة",2,"r"],["فكّر وابتكر ولا تتوقف عن الحلم",3,"g"]],
+ svg:[310,215,120,25].map(x=>R(x,50,70,70,1,"k")).join("")
+  +P("M325 95h40v-20h-40zM330 103a6 6 0 1 0 12 0a6 6 0 1 0-12 0M350 103a6 6 0 1 0 12 0a6 6 0 1 0-12 0M325 75l-8-10",1)
+  +P("M230 100h40v-18h-40zM236 76c8-12 20-12 28 0M250 91a5 5 0 1 0 0.1 0",1)
+  +P("M130 98l8-16h34l10 16h4v10h-60v-10zM142 110a6 6 0 1 0 12 0a6 6 0 1 0-12 0M162 110a6 6 0 1 0 12 0",1)
+  +P("M35 88h50M75 88l8-12M55 88l-10-16M55 88l-10 16M35 88l-6-8",1)
+  +arrow(307,85,288,1,"r")+arrow(212,85,193,1,"r")+arrow(117,85,98,1,"r")
+  +T(345,140,"عربة",1)+T(250,140,"هاتف",1)+T(155,140,"سيارة",1)+T(60,140,"طائرة",1)
+  +T(200,185,"خيال ← واقع",2,"r")+T(200,225,"فكّر · ابتكر · لا تتوقف عن الحلم",3,"g")},
+{t:"المفردات الجديدة",table:true,
+ say:["يلا نراجع المفردات الجديدة زي ما وردت في الكتاب.",
+  "يسيرًا يعني سهلًا، وضدها صعبًا أو عسيرًا. وكادت يعني اقتربت.",
+  "المنبعثة يعني المتدفقة أو المنطلقة. وتنفد يعني تفنى وتذهب، وضدها تبقى أو تدوم.",
+  "عانى يعني قاسى، والضارة يعني المؤذية.",
+  "الواقع يعني الحاصل الموجود، وضده الخيال. ويزعمون يعني يظنون."],
+ rows:[["يسيرًا","سهلًا","صعبًا / عسيرًا",1],["كادت","اقتربت","—",1],["المنبعثة","المتدفقة / المنطلقة","—",2],["تنفد","تفنى وتذهب","تبقى / تدوم",2],
+  ["عانى","قاسى","—",3],["الضارة","المؤذية","—",3],["الواقع","الحاصل الموجود","الخيال",4],["يزعمون","يظنون","—",4]]},
+{t:"رسائل الدرس",
+ say:["وأخيرًا، الدرس ده بيقولنا رسايل مهمة:",
+  "لا تسخر من الأفكار الجديدة، فالخيال بداية الابتكار.",
+  "لا تتوقف عن الحلم، وفكّر في حلول جديدة لمشكلات العالم.",
+  "والمستقبل يبدأ بأفكار صغيرة اليوم. يلا نختبر فهمنا!"],
+ notes:[["لا تسخر من الأفكار الجديدة",1],["الخيال بداية الابتكار",1],["لا تتوقف عن الحلم",2],["فكّر في حلول جديدة لمشكلات العالم",2],["المستقبل يبدأ بأفكار صغيرة اليوم",3,"g"]],
+ svg:R(130,195,140,22,0,"k")+R(140,173,120,22,0,"k")+R(125,151,150,22,0,"k")+P("M200 151v-55",1,"g")
+  +P("M200 120c-30 0-42-20-40-36c22 0 38 14 40 36zM200 110c30 0 42-20 40-36c-22 0-38 14-40 36z",2,"g")
+  +C(200,58,24,3,"r")+P("M190 82h20M192 90h16M200 20v-12M168 32l-9-8M232 32l9-8",3,"r")}
+];
+const CUE=[[0,6.08,12.96,22.12],[0,4.24,10.24,16.4],[0,3.12,6.04,9.92],[0,2.64,6.4,11.88],[0,3.08,7.32,11.92],[0,3.36,8.16],[0,5.04,10,13.6],[0,3.44,11.04,20.72,25.36],[0,3.28,7.84,12.6]];
+const QZ=[
+ {q:"كيف يساعد المنزل الذكي الإنسان في المستقبل؟",o:["يسافر بالإنسان إلى القمر في ساعات معدودة","جدرانه تقيس المشاعر وتعرض صورًا تناسب الحالة النفسية","يستخدم مصادر طاقة كادت تنفد"],a:1,b:1,
+  why:"المنزل الذكي فيه جدران ذكية تقيس المشاعر وتعرض خلفيات وصورًا تناسب الحالة النفسية، ومنبهات صحية تتابع الحالة الصحية."},
+ {q:"ما الحل الذي تخيّله النص لمشكلة ازدحام الشوارع؟",o:["زيادة عدد السيارات على الأرض","بناء بيت جديد على سطح القمر","سيارات تطير في طبقات متعددة"],a:2,b:3,
+  why:"النص تخيّل سيارات تطير في طبقات متعددة بدلًا من ازدحام الشوارع، لحل مشكلات المرور."},
+ {q:"صح أم خطأ: الهواتف والسيارة والطائرة بدأت يومًا كفكرة أو خيال.",o:["صح","خطأ"],a:0,b:6,
+  why:"صح؛ النص يوضح أن أشياء كانت تبدو مستحيلة أصبحت واقعًا، وأن كل فكرة عظيمة تبدأ بخيال وشجاعة."}
+];
+
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur=0,timers=[],seen=new Set(),voiceOn=false;
+const au=new Audio();au.preload="auto";
+
+function dots(){$("dots").innerHTML=B.map((b,i)=>`<button type="button" class="${i===cur&&!$("boardView").hidden?"on":""} ${seen.has(i)?"done":""}" data-i="${i}" aria-label="اللوحة ${i+1}: ${b.t}">${(i+1).toLocaleString("ar-EG")}</button>`).join("")
+ +`<button type="button" class="${$("boardView").hidden?"on":""}" data-i="q" aria-label="أسئلة الفهم">؟</button>`;}
+function stop(){timers.forEach(clearTimeout);timers=[];au.pause();au.ontimeupdate=null;}
+function setVoice(on){voiceOn=on;$("read").textContent=on?"🔇 أوقف الصوت":"🔊 اسمع الشرح";$("read").setAttribute("aria-pressed",on);}
+function show(s){
+ $("wb").querySelectorAll(`[data-s="${s}"]`).forEach((e,k)=>{e.style.transitionDelay=reduce?"0s":(k*.35)+"s";e.classList.add("on");});
+ $("lines").querySelectorAll("p").forEach((p,k)=>{p.classList.toggle("on",k<=s);p.classList.toggle("now",k===s);});
+}
+function render(i){
+ const b=B[i];
+ let body;
+ if(b.table)body=`<table><thead><tr><th>الكلمة</th><th>معناها</th><th>ضدها (إن وجد)</th></tr></thead><tbody>${b.rows.map(r=>`<tr data-s="${r[3]}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
+ else body=`<div class="row"><svg viewBox="0 0 400 245" role="img" aria-label="رسم: ${b.t}">${b.svg}</svg><ul class="notes">${b.notes.map(n=>`<li class="${n[2]||""}" data-s="${n[1]}">${n[0]}</li>`).join("")}</ul></div>`;
+ $("wb").innerHTML=`<h2 data-s="0">${b.t}</h2>${body}`;
+ $("lines").innerHTML=b.say.map(t=>`<p>${t}</p>`).join("");
+ $("prev").disabled=i===0;$("next").textContent=i===B.length-1?"الأسئلة ←":"التالي ←";
+}
+function play(i){
+ stop();cur=i;seen.add(i);$("boardView").hidden=false;$("quizView").hidden=true;render(i);dots();
+ if(voiceOn){const c=CUE[i];let done=-1;au.src="audio/b"+i+".mp3";
+  au.ontimeupdate=()=>{while(done+1<c.length&&au.currentTime>=c[done+1])show(++done);};
+  au.play().catch(()=>setVoice(false));show(0);done=0;return;}
+ if(reduce){B[i].say.forEach((_,s)=>show(s));return;}
+ let t=200;B[i].say.forEach((txt,s)=>{timers.push(setTimeout(()=>show(s),t));t+=1500+txt.length*45;});
+}
+function speak(){setVoice(!voiceOn);play(cur);}
+function quiz(){
+ stop();$("boardView").hidden=true;$("quizView").hidden=false;dots();
+ $("qs").innerHTML=QZ.map((q,i)=>`<div class="q" data-q="${i}"><h3>${(i+1).toLocaleString("ar-EG")}. ${q.q}</h3><div class="opts">${q.o.map((o,k)=>`<button type="button" data-k="${k}">${o}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`).join("");
+ $("score").hidden=true;window.scrollTo(0,0);
+}
+function answer(btn){
+ const box=btn.closest(".q"),q=QZ[+box.dataset.q],k=+btn.dataset.k,fb=box.querySelector(".fb");
+ box.querySelectorAll(".opts button").forEach(b=>b.disabled=true);
+ const ok=k===q.a;btn.classList.add(ok?"ok":"no");box.dataset.ok=ok;
+ if(!ok)box.querySelector(`[data-k="${q.a}"]`).classList.add("ok");
+ fb.className="fb "+(ok?"ok":"no");
+ fb.innerHTML=ok?"✔ إجابة صحيحة! "+q.why:`✘ مش دي. ${q.why}<button class="b" type="button" data-go="${q.b}">ارجع للوحة الشرح</button>`;
+ const done=[...document.querySelectorAll(".q")].filter(b=>b.dataset.ok);
+ if(done.length===QZ.length){const n=done.filter(b=>b.dataset.ok==="true").length;$("score").hidden=false;
+  $("score").textContent=`نتيجتك: ${n.toLocaleString("ar-EG")} من ${QZ.length.toLocaleString("ar-EG")} — `+(n===QZ.length?"ممتاز! إنت فاهم الدرس كويس 🌟":n>=2?"شاطر! راجع اللوحة اللي غلطت فيها وهتبقى تمام.":"ولا يهمك، ارجع للسبورة واسمع الشرح تاني وهتفهمه.");}
+}
+$("prev").onclick=()=>cur>0&&play(cur-1);
+$("next").onclick=()=>cur<B.length-1?play(cur+1):quiz();
+$("redo").onclick=()=>play(cur);
+$("read").onclick=speak;
+$("back").onclick=()=>play(cur);
+$("dots").onclick=e=>{const b=e.target.closest("button");if(!b)return;b.dataset.i==="q"?quiz():play(+b.dataset.i);};
+$("qs").onclick=e=>{const g=e.target.closest("[data-go]");if(g){play(+g.dataset.go);window.scrollTo(0,0);return;}const b=e.target.closest(".opts button");if(b&&!b.disabled)answer(b);};
+document.addEventListener("keydown",e=>{if($("boardView").hidden)return;if(e.key==="ArrowLeft")$("next").click();if(e.key==="ArrowRight")$("prev").click();});
+play(0);
+}
+</script>
+</body>
+</html>
