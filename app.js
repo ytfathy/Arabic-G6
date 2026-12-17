@@ -215,7 +215,8 @@ function vHome(){ const all=stats(ITEMS); const lastW=AVAILABLE_WEEKS.find(w=>{c
  <div class="big">لُغتي<br><em>هُوِيّتي</em></div><div class="sub">International Education Egypt</div></div></section>
  <div class="modes"><a class="mode a" href="#weeks"><span class="n">١</span><h3>التقييمات الأسبوعية</h3><p>حلّ كل أسبوع كما في الكتاب المطبوع: الفترات الأربع والمجموعات (أ، ب، ج) بالترتيب الأصلي.</p><span class="go">ادخل ←</span></a>
  <a class="mode b" href="#skills"><span class="n">٢</span><h3>ذاكر لي</h3><p>النحو، القراءة، النصوص، الإملاء… كل الأسئلة مجمّعة حسب الدرس من جميع الأسابيع.</p><span class="go">ادخل ←</span></a>
- <a class="mode c" href="#exams"><span class="n">٣</span><h3>منشئ الامتحانات الذكي</h3><p>اختر الدروس وعدد الأسئلة والمدة، واحصل على امتحان من أسئلة الكتاب فقط.</p><span class="go">ادخل ←</span></a></div>
+ <a class="mode c" href="#exams"><span class="n">٣</span><h3>منشئ الامتحانات الذكي</h3><p>اختر الدروس وعدد الأسئلة والمدة، واحصل على امتحان من أسئلة الكتاب فقط.</p><span class="go">ادخل ←</span></a>
+ <a class="mode d" href="https://nahw-grade6-yara.shiningdisc256.chatgpt.site" target="_blank" rel="noopener"><span class="n">٤</span><h3>مراجعة نحو</h3><p>مراجعة دروس النحو للصف السادس، تفتح في صفحة جديدة.</p><span class="go">افتح المراجعة ↗</span></a></div>
  <div class="panel"><h3>كيف تُصحَّح الإجابات؟</h3><p class="muted" style="margin:0">أسئلة الاختيار والترتيب والتصنيف تُصحح آليًّا. الإجابات المكتوبة تُعدّ صحيحة إذا احتوت على <b>الكلمات المفتاحية</b> للإجابة. أسئلة الإملاء تُصحح بدقة رسم الهمزة. أسئلة التعبير تُقبل إذا حققت عدد الكلمات المطلوب وتضمنت عناصر الموضوع، ويظهر بعدها نموذج كامل (≈٣٠٠ كلمة). البنود المعلّمة <span class="vflag">مراجعة المعلم</span> إجاباتها مقترحة ولا تدخل في الدرجة.</p></div>`;}
 
 function weekCard(w){ const has=AVAILABLE_WEEKS.includes(wk(w)); const s=stats(weekItems(w)); const label=WEEK_LABEL[w];
