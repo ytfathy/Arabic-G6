@@ -33,8 +33,8 @@ const PERIODS={
  14:["(تابع) سعادة الأوطان","مراجعة عامة على النحو","تطبيقات الهمزة المتوسطة","التقييم الأسبوعي"]};
 const UNITS=[{n:"الوحدة الأولى",t:"أطور ذاتي",weeks:[1,2,3,4,5,"R1"]},{n:"الوحدة الثانية",t:"أنا مسئول",weeks:[6,7,8,9,"R2"]},{n:"الوحدة الثالثة",t:"العلم والخيال والمستقبل",weeks:[10,11,12,13,14,"R3","RF"]}];
 const KIND_LABEL={class:"أولًا: الأداءات الصفية",home:"ثانيًا: الأداءات المنزلية",assess:"التقييم الأسبوعي",review:"مراجعة عامة"};
-const TYPE_LABEL={mcq:"اختيار من متعدد",kw:"إجابة قصيرة / أكمل",multi:"أكمل الجدول / فراغات متعددة",set:"استخرج",pick:"ضع خطًّا تحت",copy:"الخط (نسخ)",essay:"تعبير وكتابة",order:"ترتيب",sort:"تصنيف",blanks:"أكمل بالكلمة المناسبة",teacher:"يصححه المعلم"};
-const TYPE_MIN={mcq:.75,kw:1.5,multi:2.5,set:3,pick:.75,copy:2,essay:12,order:1.5,sort:4,blanks:3,teacher:2};
+const TYPE_LABEL={mcq:"اختيار من متعدد",kw:"إجابة قصيرة / أكمل",multi:"أكمل الجدول / فراغات متعددة",set:"استخرج",ext:"استخرج من القطعة",pick:"ضع خطًّا تحت",copy:"الخط (نسخ)",essay:"تعبير وكتابة",order:"ترتيب",sort:"تصنيف",blanks:"أكمل بالكلمة المناسبة",teacher:"يصححه المعلم"};
+const TYPE_MIN={mcq:.75,kw:1.5,multi:2.5,set:3,ext:2,pick:.75,copy:2,essay:12,order:1.5,sort:4,blanks:3,teacher:2};
 const wk=w=>String(w);
 const AVAILABLE_WEEKS=[...new Set(BANK.map(b=>wk(b.w)))];
 
@@ -89,10 +89,14 @@ const wordsOf=s=>norm(s,false).split(" ").filter(Boolean);
 function grade(it,v){
  switch(it.t){
   case"mcq":return{ok:v===it.a};
-  case"kw":return{ok:kwMatch(v,it.kw,it.st,it.no,it.min)};
-  case"multi":{const parts=it.fields.map((f,i)=>kwMatch((v||[])[i],f.kw,f.st||it.st,f.no));return{ok:parts.every(Boolean),parts};}
+  case"kw":return{ok:it.re?new RegExp(it.re).test(norm(v)):kwMatch(v,it.kw,it.st,it.no,it.min)};
+  case"multi":{const parts=it.fields.map((f,i)=>f.re?new RegExp(f.re).test(norm((v||[])[i])):kwMatch((v||[])[i],f.kw,f.st||it.st,f.no));return{ok:parts.every(Boolean),parts};}
   case"set":{const parts=[];let ok=true;it.groups.forEach((g,gi)=>{const used=new Set();const vals=(v||[])[gi]||[];const p=[];
     for(let k=0;k<g.n;k++){const s=vals[k]||"";const hit=g.opts.findIndex((o,oi)=>!used.has(oi)&&kwMatch(s,o.kw));if(hit>=0){used.add(hit);p.push(true)}else{p.push(false);ok=false}}parts.push(p)});return{ok,parts};}
+  // n rows of [word, its kind]: any listed word of the passage, whole and not repeated, with the kind that fits that word
+  case"ext":{const used=new Set();const parts=Array.from({length:it.n},(_,r)=>{const [w,k]=((v||[])[r]||[]).map(x=>norm(x));if(!w)return false;
+    const hit=it.opts.findIndex(o=>!used.has(o.w[0])&&o.w.some(x=>{const n=norm(x);return(" "+w+" ").includes(" "+n+" ")&&w.split(" ").length<=n.split(" ").length+4;})&&(!o.k||new RegExp(o.k).test(k||"")));
+    if(hit<0)return false;used.add(it.opts[hit].w[0]);return true;});return{ok:parts.every(Boolean),parts};}
   case"pick":{const s=new Set(v||[]);return{ok:s.size===it.a.length&&it.a.every(x=>s.has(x))};}
   case"copy":{const a=norm(v,false),b=norm(it.text,false);return{ok:!!a&&a===b};}
   case"essay":{const ws=wordsOf(v);const txt=" "+ws.join(" ")+" ";const hits=it.kw.filter(k=>txt.includes(norm(k,false))).length;return{ok:ws.length>=it.min&&hits>=it.need,wc:ws.length,hits};}
@@ -108,7 +112,7 @@ const AI_TYPES=new Set(["kw","multi","essay"]);
 const gradeA=(it,a)=>{const g=grade(it,a.v);if(a.ai==="done")g.ok=a.ok;return g;};
 const needsAI=(it,v)=>AI_TYPES.has(it.t)&&scorable(it)&&isAnswered(it,v)&&!grade(it,v).ok;
 function aiPayload(key,it,v){const b=IT[key].b;let p=b.passage;if(p&&p.startsWith&&p.startsWith("P_"))p=PASSAGES[p];
- return{id:key,type:it.t,question:(it.q||b.title||""),model:answerText(it)||"",context:typeof p==="string"?p:"",strict:!!it.st,min:it.min,
+ return{id:key,type:it.t,question:(it.q||b.title||""),model:answerText(it)||"",context:typeof p==="string"?p:"",strict:!!it.st||!!b.marks,min:it.min,
   answer:it.t==="multi"?it.fields.map((f,i)=>f.l+": "+((v||[])[i]||"")).join("\n"):String(v||"")};}
 async function aiReview(list){const out={};
  for(let i=0;i<list.length;i+=20){try{const r=await fetch("/api/grade",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({items:list.slice(i,i+20).map(x=>aiPayload(x.key,x.it,x.v))})});
@@ -116,11 +120,11 @@ async function aiReview(list){const out={};
  return out;}
 function isAnswered(it,v){ if(v==null)return false;
  switch(it.t){case"mcq":return v>=0;case"kw":case"copy":case"essay":return String(v).trim().length>0;
-  case"multi":return Array.isArray(v)&&v.some(x=>x&&x.trim());case"set":return Array.isArray(v)&&v.some(g=>g&&g.some(x=>x&&x.trim()));
+  case"multi":return Array.isArray(v)&&v.some(x=>x&&x.trim());case"set":case"ext":return Array.isArray(v)&&v.some(g=>g&&g.some(x=>x&&x.trim()));
   case"pick":return v.length>0;case"order":return v.length===it.opts.length;case"sort":return Object.keys(v).length===it.words.length;
   case"blanks":return Array.isArray(v)&&v.filter(Boolean).length===it.a.length;case"teacher":return v===true;}return false;}
 function answerText(it){
- switch(it.t){case"mcq":return it.opts[it.a];case"kw":return it.ans;
+ switch(it.t){case"mcq":return it.opts[it.a];case"kw":case"ext":return it.ans;
   case"multi":return it.fields.map(f=>`${f.l}: ${f.ans}`).join(" — ");
   case"set":return it.groups.map(g=>`${g.l}: `+g.opts.map(o=>o.ans).join("، ")).join(" | ");
   case"pick":{const w=it.q.split(/\s+/);return it.a.map(i=>w[i]).join("، ")+(it.ans&&it.ans!==it.a.map(i=>w[i]).join("، ")?` (${it.ans})`:"");}
@@ -159,7 +163,7 @@ function passageHTML(b){ let p=b.passage; if(!p)return""; if(p.startsWith("P_"))
  return `<div style="margin:14px 18px 0;display:flex;justify-content:flex-end"><button type="button" class="readbtn" data-readp="${b.id}" title="اقرأ النص"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>${b.poem?"اقرأ الأبيات":"اقرأ النص"}</span></button></div>`+passageBody(b,p);}
 function passageBody(b,p){
  if(b.poem){const rows=p.split("\n").map(l=>l.split("***").map(s=>s.trim()));return `<div class="passage"><div class="poem">${rows.map(r=>`<div>${esc(r[0])}</div><div class="st">***</div><div>${esc(r[1]||"")}</div>`).join("")}</div></div>`;}
- return `<div class="passage">${esc(p).replace(/\n/g,"<br>")}</div>`;}
+ return `<div class="passage">${(b.marks?fmtQ(p):esc(p)).replace(/\n/g,"<br>")}</div>`;}
 
 /* ---------- progress stats ---------- */
 function stats(items){let total=0,att=0,ok=0;items.forEach(x=>{if(!scorable(x.it))return;total++;const a=S.ans[x.key];if(a&&a.done){att++;if(a.ok)ok++;}});return{total,att,ok,bad:att-ok,comp:total?att/total:0,acc:att?ok/att:null};}
@@ -195,9 +199,9 @@ let PREV_SESSION=null;
 function route(){ if(ROUTING)return; ROUTING=true; if(SESSION&&/^#study-/.test(location.hash))PREV_SESSION=SESSION; try{ const ae=document.activeElement; if(ae&&ae!==document.body&&ae.blur)ae.blur(); routeInner(); } finally { ROUTING=false; } }
 function routeInner(){ const h=(location.hash||"#home").slice(1); if(h!=="run"&&SESSION){if(SESSION.submitted&&h!=="home"&&window.malek)malek.goodbye();endSessionSilently();}
  const [r,arg]=(()=>{const m=h.match(/^([a-z]+)-?([\w-]*)$/i);return m?[m[1],m[2]]:["home",""]})();
- const navCur={study:"skills",notes:"skills",info:"skills",home:"home",weeks:"weeks",week:"weeks",skills:"skills",skill:"skills",lesson:"skills",exams:"exams",progress:"progress",key:"key",words:"words",run:SESSION?SESSION.nav:"home"}[r]||"home";
+ const navCur={study:"skills",notes:"skills",info:"skills",home:"home",weeks:"weeks",week:"weeks",skills:"skills",skill:"skills",lesson:"skills",exams:"exams",progress:"progress",key:"key",words:"words",nahw:"home",run:SESSION?SESSION.nav:"home"}[r]||"home";
  drawNav(navCur); const app=$("#app"); window.scrollTo(0,0);
- const V={study:()=>vStudy(arg),notes:()=>vNotes(arg),info:()=>vInfo(arg),home:vHome,weeks:vWeeks,week:()=>vWeek(arg),skills:vSkills,skill:()=>vSkill(+arg),lesson:()=>vLesson(+arg),exams:vExams,progress:vProgress,key:vKey,words:vWords,run:vRun}[r]||vHome;
+ const V={study:()=>vStudy(arg),notes:()=>vNotes(arg),info:()=>vInfo(arg),home:vHome,weeks:vWeeks,week:()=>vWeek(arg),skills:vSkills,skill:()=>vSkill(+arg),lesson:()=>vLesson(+arg),exams:vExams,progress:vProgress,key:vKey,words:vWords,nahw:vNahw,run:vRun}[r]||vHome;
  if(r==="run"&&!SESSION){setTimeout(()=>{location.hash="#home";});return;}
  app.innerHTML=`<div class="view">${V()}</div>`; bindView(r,arg); }
 window.addEventListener("hashchange",route);
@@ -216,7 +220,8 @@ function vHome(){ const all=stats(ITEMS); const lastW=AVAILABLE_WEEKS.find(w=>{c
  <div class="modes"><a class="mode a" href="#weeks"><span class="n">١</span><h3>التقييمات الأسبوعية</h3><p>حلّ كل أسبوع كما في الكتاب المطبوع: الفترات الأربع والمجموعات (أ، ب، ج) بالترتيب الأصلي.</p><span class="go">ادخل ←</span></a>
  <a class="mode b" href="#skills"><span class="n">٢</span><h3>ذاكر لي</h3><p>النحو، القراءة، النصوص، الإملاء… كل الأسئلة مجمّعة حسب الدرس من جميع الأسابيع.</p><span class="go">ادخل ←</span></a>
  <a class="mode c" href="#exams"><span class="n">٣</span><h3>منشئ الامتحانات الذكي</h3><p>اختر الدروس وعدد الأسئلة والمدة، واحصل على امتحان من أسئلة الكتاب فقط.</p><span class="go">ادخل ←</span></a>
- <a class="mode d" href="https://nahw-grade6-yara.shiningdisc256.chatgpt.site" target="_blank" rel="noopener"><span class="n">٤</span><h3>مراجعة نحو</h3><p>مراجعة دروس النحو للصف السادس، تفتح في صفحة جديدة.</p><span class="go">افتح المراجعة ↗</span></a></div>
+ <a class="mode d" href="https://nahw-grade6-yara.shiningdisc256.chatgpt.site" target="_blank" rel="noopener"><span class="n">٤</span><h3>مراجعة نحو</h3><p>مراجعة دروس النحو للصف السادس، تفتح في صفحة جديدة.</p><span class="go">افتح المراجعة ↗</span></a>
+ <a class="mode e" href="#nahw"><span class="n">٥</span><h3>مراجعات إضافية نحو الترم الأول</h3><p>قطع نحوية وتدريبات واختبارات: اكتب إجابتك في الفراغات، ويُصحَّح حلك فورًا.</p><span class="go">ادخل ←</span></a></div>
  <div class="panel"><h3>كيف تُصحَّح الإجابات؟</h3><p class="muted" style="margin:0">أسئلة الاختيار والترتيب والتصنيف تُصحح آليًّا. الإجابات المكتوبة تُعدّ صحيحة إذا احتوت على <b>الكلمات المفتاحية</b> للإجابة. أسئلة الإملاء تُصحح بدقة رسم الهمزة. أسئلة التعبير تُقبل إذا حققت عدد الكلمات المطلوب وتضمنت عناصر الموضوع، ويظهر بعدها نموذج كامل (≈٣٠٠ كلمة). البنود المعلّمة <span class="vflag">مراجعة المعلم</span> إجاباتها مقترحة ولا تدخل في الدرجة.</p></div>`;}
 
 function weekCard(w){ const has=AVAILABLE_WEEKS.includes(wk(w)); const s=stats(weekItems(w)); const label=WEEK_LABEL[w];
@@ -290,6 +295,18 @@ function vWords(){const all=WORD_BANK.flatMap(L=>L.items);
  return `<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1>بنك الكلمات</h1><p class="muted" style="margin:0">أسئلة اختيار من متعدد على معاني الكلمات والمفرد والجمع لدروس القراءة والنصوص والاستماع · ${AR(all.length)} سؤال</p></div><div class="row"><button class="btn" data-start-words="all">تدرّب على كل الكلمات</button><button class="btn gold" id="wbExam">📝 امتحان من بنك الكلمات</button>${all.some(touched)?`<button class="btn soft" data-start-words="all" data-redo="1">↺ إعادة كل الأسئلة</button>`:""}</div></div>
  <div class="lesson-list" style="margin-top:16px">${WORD_BANK.map((L,i)=>{const st=stats(L.items);const c=SK[L.sec].c;return `<div class="lesson"><button class="lt plain" data-start-words="${i}"><b>${esc(L.title)}</b><span>${L.sec} · ${AR(L.items.length)} سؤال · ${L.blocks.map(b=>b.title.replace("اختر ","")).join("، ")}</span></button>${L.items.some(touched)?`<button class="btn soft sm" data-start-words="${i}" data-redo="1">↺ إعادة الأسئلة</button>`:""}${studyBtn(L.lesson)}${ring(st.total?st.att/st.total:0,54,6,c)}</div>`;}).join("")}</div>`;}
 
+/* ---------- مراجعات إضافية نحو الترم الأول: grammar passages (data/nahw-extra.js) ----------
+   Kept out of BANK/ITEMS like the word bank, so weeks, skills, exams and progress stay as in the book. */
+WEEK_LABEL.NX="مراجعات إضافية نحو الترم الأول";
+const NAHW_X=[...(window.NAHW_EXTRA||[]).map(p=>({id:"nx-"+p.n,group:"قطع نحوية",title:"القطعة "+AR(p.n),passage:p.passage,
+  items:[{sub:"١ | أعرب ما تحته خط:"},...p.irab,{sub:"٢ | أستخرج من الفقرة ما يأتي:"},...p.extract]})),...(window.NAHW_DRILLS||[]).map(d=>({...d,id:"nd-"+d.id}))].map(s=>{
+ const b={id:s.id,w:"NX",p:0,kind:"review",sec:"النحو",lesson:s.title,title:s.title+(s.passage?": أقرأ الفقرة الآتية، ثم أجيب":""),passage:s.passage,marks:1,items:s.items};
+ BLOCK[b.id]=b;b.items.forEach((it,i)=>{if(it.t)IT[b.id+"#"+i]={key:b.id+"#"+i,b,i,it};});
+ return{b,group:s.group,start:s.passage?s.passage.replace(/[\[\]]/g,"").split(" ").slice(0,8).join(" ")+" …":"",items:b.items.map((it,i)=>IT[b.id+"#"+i]).filter(Boolean)};});
+function vNahw(){const all=NAHW_X.flatMap(L=>L.items),c=SK["النحو"].c;let g="";
+ return `<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1>${WEEK_LABEL.NX}</h1><p class="muted" style="margin:0">${AR(all.length)} سؤالًا: قطع نحوية وتدريبات واختبارات، مع تصحيح تلقائي</p></div><button class="btn" data-start-nahw="all">حل الكل</button></div>
+ ${NAHW_X.map((L,i)=>{const st=stats(L.items);const head=L.group!==g?`${g?"</div>":""}<h2 style="margin-top:22px">${L.group}</h2><div class="lesson-list">`:"";g=L.group;return `${head}<div class="lesson"><button class="lt plain" data-start-nahw="${i}"><b>${L.b.lesson}</b><span>${L.start?esc(L.start)+" · ":""}عدد الأسئلة: ${AR(L.items.length)}</span></button>${L.items.some(touched)?`<button class="btn soft sm" data-start-nahw="${i}" data-redo="1">↺ إعادة الأسئلة</button>`:""}${ring(st.total?st.att/st.total:0,54,6,c)}</div>`;}).join("")}</div>`;}
+
 /* ---------- session ---------- */
 function unitsFromBlocks(blocks){return blocks.map(b=>({b:b.id,idx:b.items.map((it,i)=>it.t?i:null).filter(i=>i!=null)}));}
 function startSession(o){ SESSION=Object.assign({mode:"practice",exam:false,local:{},submitted:false,nav:"weeks",started:Date.now()},o);
@@ -332,6 +349,7 @@ function itemHTML(b,i,it,qn,n){ const key=b.id+"#"+i; const a=getA(key)||{}; con
   case"kw":ctl=`<input class="inp" data-k="${key}" data-f="kw" value="${esc(v||"")}" ${dis} placeholder="اكتب إجابتك هنا" ${it.st?'spellcheck="false"':""}>`;break;
   case"multi":ctl=`<div class="fields">${it.fields.map((f,fi)=>`<div><label for="f-${key}-${fi}">${esc(f.l)}</label><input id="f-${key}-${fi}" class="inp" data-k="${key}" data-f="multi" data-i="${fi}" value="${esc((v||[])[fi]||"")}" ${dis}></div>`).join("")}</div>`;break;
   case"set":ctl=it.groups.map((g,gi)=>`<div style="margin-bottom:8px"><label style="font-weight:700;font-size:15.5px">${esc(g.l)} (${AR(g.n)})</label><div class="fields">${Array.from({length:g.n},(_,k)=>`<input class="inp" aria-label="${esc(g.l)} ${k+1}" data-k="${key}" data-f="set" data-g="${gi}" data-i="${k}" value="${esc(((v||[])[gi]||[])[k]||"")}" ${dis}>`).join("")}</div></div>`).join("");break;
+  case"ext":ctl=Array.from({length:it.n},(_,r)=>`<div class="fields ext">${it.heads.map((h,c)=>`<div><label for="x-${key}-${r}-${c}">${esc(h)}${it.n>1?" "+AR(r+1):""}</label><input id="x-${key}-${r}-${c}" class="inp" data-k="${key}" data-f="set" data-g="${r}" data-i="${c}" value="${esc(((v||[])[r]||[])[c]||"")}" ${dis}></div>`).join("")}</div>`).join("");break;
   case"pick":{const ws=it.q.split(/\s+/);const sel=new Set(v||[]);ctl=`<div class="muted" style="font-size:15.5px;margin-bottom:6px">اضغط على الكلمة المطلوبة:</div><div class="words">${ws.map((w,wi)=>{let c=sel.has(wi)?"sel":"";if(showFB){if(it.a.includes(wi))c+=" right";else if(sel.has(wi))c+=" wrong";}return `<button type="button" class="word ${c}" data-k="${key}" data-f="pick" data-i="${wi}" aria-pressed="${sel.has(wi)}" ${dis}>${esc(w)}</button>`}).join("")}</div>`;break;}
   case"copy":ctl=`<div class="copybox">${esc(it.text)}</div><div class="muted" style="font-size:15.5px">اكتب العبارة في كراستك بخطي النسخ والرقعة، ثم اكتبها هنا كما هي للتحقق من الكلمات:</div><input class="inp" data-k="${key}" data-f="copy" value="${esc(v||"")}" ${dis}>`;break;
   case"essay":{const wc=wordsOf(v||"").length;ctl=`<textarea class="inp essay" data-k="${key}" data-f="essay" ${dis} placeholder="اكتب موضوعك هنا…">${esc(v||"")}</textarea><div class="wc"><span data-wc="${key}">${AR(wc)}</span> كلمة · المطلوب ${AR(it.min)}${it.max&&it.max<300?"–"+AR(it.max):"+"} كلمة على الأقل، مع تضمين عناصر الموضوع</div>`;break;}
@@ -358,7 +376,7 @@ function itemHTML(b,i,it,qn,n){ const key=b.id+"#"+i; const a=getA(key)||{}; con
  if(it.t==="teacher"&&X.mode!=="learn"){actions=`<div class="actions"><button class="btn soft sm" data-tdone="${key}" ${a.v===true?"disabled":""}>${a.v===true?"✓ تم":"أنجزته (يصححه المعلم)"}</button></div>`;}
  const cls=showFB&&it.t!=="teacher"&&X.mode!=="learn"?(a.ai==="pending"?"":isAnswered(it,v)&&gradeA(it,a).ok?"ok":"bad"):"";
  return `<div class="item ${cls}" id="it-${key.replace("#","_")}" data-item="${key}">${qtxt}${ctl}${actions}${fb}</div>`;}
-function partsHint(it,g){ if(it.t==="multi"&&g.parts)return `<div class="ex">${it.fields.map((f,i)=>`${g.parts[i]?"✓":"✗"} ${esc(f.l)}`).join(" · ")}</div>`; return "";}
+function partsHint(it,g){ if(it.t==="multi"&&g.parts)return `<div class="ex">${it.fields.map((f,i)=>`${g.parts[i]?"✓":"✗"} ${esc(f.l)}`).join(" · ")}</div>`; if(it.t==="ext"&&g.parts&&it.n>1)return `<div class="ex">${g.parts.map((p,i)=>`${p?"✓":"✗"} ${esc(it.heads[0])} ${AR(i+1)}`).join(" · ")}</div>`; return "";}
 function modelHTML(it,open){const m=MODELS[it.model];if(!m)return"";return `<details class="model" ${open?"open":""}><summary>نموذج للطالب: ${esc(m.title)} (${AR(wordsOf(m.text).length)} كلمة)</summary><div class="rules">${m.rules.map(r=>`<span class="chip">${esc(r)}</span>`).join("")}</div><div class="mt">${esc(m.text)}</div></details>`;}
 
 function refreshItem(key){const el=document.getElementById("it-"+key.replace("#","_"));if(!el)return;const x=IT[key];const qn=+el.querySelector(".qn").textContent.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
@@ -387,12 +405,14 @@ async function aiCheck(key,v,first){const X=SESSION;const r=(await aiReview([{ke
  if(!X.exam&&a.ok&&first){const p=IT[key].it.t==="essay"?20:10;a.pts=p;S.pts+=p;updatePts(true);}
  setA(key,a);if(!X.exam){save();checkBadges();if(window.malek)malek.answer(a.ok);}refreshItem(key);updateSessMeta();}
 
+function redoItems(Ls){Ls.forEach(L=>L.items.forEach(x=>{if(S.ans[x.key])S.ans[x.key]=Object.assign({},S.ans[x.key],{done:false,v:undefined,ai:undefined,aiNote:undefined});}));save();}
 function bindView(r,arg){
  $$("[data-start-week]").forEach(b=>b.onclick=()=>{const w=b.dataset.startWeek;startSession({title:WEEK_LABEL[w]+" — كاملًا",units:unitsFromBlocks(BANK.filter(x=>wk(x.w)===wk(w))),mode:b.dataset.mode,nav:"weeks",back:"#week-"+w.toLowerCase()});});
  $$("[data-start-period]").forEach(b=>b.onclick=()=>{const [w,p]=b.dataset.startPeriod.split("|");const bs=BANK.filter(x=>wk(x.w)===w&&x.p===+p);startSession({title:WEEK_LABEL[w]+" — "+PERIOD_NAME[p],units:unitsFromBlocks(bs),mode:"practice",nav:"weeks",back:"#week-"+w.toLowerCase()});});
  $$("[data-start-skill]").forEach(b=>b.onclick=()=>{const s=SKILLS[+b.dataset.startSkill];const bs=LESSONS.filter(L=>L.sec===s.k).flatMap(L=>L.blocks);startSession({title:"مهارة: "+s.k,units:unitsFromBlocks(bs),nav:"skills",back:"#skill-"+b.dataset.startSkill});});
  const wbx=$("#wbExam");if(wbx)wbx.onclick=()=>{GEN.sel=new Set(WORD_BANK.map(L=>L.key));GEN.types=null;GEN.title="امتحان بنك الكلمات";GEN.n=Math.min(GEN.n,WORD_BANK.reduce((s,L)=>s+L.items.length,0));location.hash="#exams";};
- $$("[data-start-words]").forEach(b=>b.onclick=()=>{const k=b.dataset.startWords;const Ls=k==="all"?WORD_BANK:[WORD_BANK[+k]];if(b.dataset.redo){Ls.forEach(L=>L.items.forEach(x=>{if(S.ans[x.key])S.ans[x.key]=Object.assign({},S.ans[x.key],{done:false,v:undefined,ai:undefined,aiNote:undefined});}));save();}startSession({title:"بنك الكلمات"+(k==="all"?"":" — "+Ls[0].title),units:unitsFromBlocks(Ls.flatMap(L=>L.blocks)),nav:"words",back:"#words"});});
+ $$("[data-start-words]").forEach(b=>b.onclick=()=>{const k=b.dataset.startWords;const Ls=k==="all"?WORD_BANK:[WORD_BANK[+k]];if(b.dataset.redo){redoItems(Ls);}startSession({title:"بنك الكلمات"+(k==="all"?"":" — "+Ls[0].title),units:unitsFromBlocks(Ls.flatMap(L=>L.blocks)),nav:"words",back:"#words"});});
+ $$("[data-start-nahw]").forEach(b=>b.onclick=()=>{const k=b.dataset.startNahw;const Ls=k==="all"?NAHW_X:[NAHW_X[+k]];if(b.dataset.redo)redoItems(Ls);startSession({title:WEEK_LABEL.NX+(k==="all"?"":" — "+Ls[0].b.lesson),units:unitsFromBlocks(Ls.map(L=>L.b)),nav:"home",back:"#nahw"});});
  $$("[data-start-lesson]").forEach(b=>b.onclick=()=>{const L=LESSONS[+b.dataset.startLesson];startSession({title:L.lesson,units:unitsFromBlocks(L.blocks),mode:b.dataset.mode,nav:"skills",back:"#lesson-"+L.idx});});
  if(r==="run")bindRun();
  if(r==="exams")bindExams();

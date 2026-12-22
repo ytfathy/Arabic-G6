@@ -101,7 +101,7 @@ h1{font-size:clamp(26px,4.4vw,44px)}h2{font-size:clamp(21px,3vw,28px)}h3{font-si
 .mode h3{position:relative;font-size:22px}
 .mode p{position:relative;margin:4px 0 12px;color:var(--ink2)}
 .mode .go{position:relative;font-weight:700;color:var(--navy)}
-.mode.a{border-top:8px solid var(--forest)}.mode.b{border-top:8px solid var(--mauve)}.mode.c{border-top:8px solid var(--bluebell)}.mode.d{border-top:8px solid var(--duck)}
+.mode.a{border-top:8px solid var(--forest)}.mode.b{border-top:8px solid var(--mauve)}.mode.c{border-top:8px solid var(--bluebell)}.mode.d{border-top:8px solid var(--duck)}.mode.e{border-top:8px solid var(--beryl)}
 /* ===== week grid ===== */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .wk{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:.25s}
@@ -179,6 +179,8 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.8}
 textarea.essay{min-height:220px}
 .inp.ok{border-color:var(--ok)}.inp.bad{border-color:var(--bad)}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fields.ext+.fields.ext{margin-top:10px}
+.passage u{font-weight:700;color:var(--navy);text-underline-offset:8px;text-decoration-thickness:2px}
 .fields label{font-size:16px;color:var(--ink2);font-weight:600;display:block;margin-bottom:3px}
 .words{display:flex;flex-wrap:wrap;gap:8px;font-family:var(--f-text);font-size:22px}
 .word{border:1.5px dashed var(--line);border-radius:10px;padding:2px 12px;background:var(--card);cursor:pointer;transition:.15s}
@@ -590,6 +592,7 @@ body.rl-open main{padding-bottom:280px}
 <script src="data/models.js"></script>
 <script src="data/revision.js"></script>
 <script src="data/wordbank.js"></script>
+<script src="data/nahw-extra.js"></script>
 <script src="app.js"></script>
 <link rel="stylesheet" href="IEE-Malek-v1.1.0/iee-malek/iee-malek.css">
 <style>
