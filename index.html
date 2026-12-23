@@ -101,7 +101,7 @@ h1{font-size:clamp(26px,4.4vw,44px)}h2{font-size:clamp(21px,3vw,28px)}h3{font-si
 .mode h3{position:relative;font-size:22px}
 .mode p{position:relative;margin:4px 0 12px;color:var(--ink2)}
 .mode .go{position:relative;font-weight:700;color:var(--navy)}
-.mode.a{border-top:8px solid var(--forest)}.mode.b{border-top:8px solid var(--mauve)}.mode.c{border-top:8px solid var(--bluebell)}.mode.d{border-top:8px solid var(--duck)}.mode.e{border-top:8px solid var(--beryl)}
+.mode.a{border-top:8px solid var(--forest)}.mode.b{border-top:8px solid var(--mauve)}.mode.c{border-top:8px solid var(--bluebell)}.mode.d{border-top:8px solid var(--duck)}.mode.e{border-top:8px solid var(--beryl)}.mode.f{border-top:8px solid var(--mauve)}.mode.g{border-top:8px solid var(--bluebell)}.mode.h{border-top:8px solid var(--duck)}.mode.i{border-top:8px solid var(--forest)}
 /* ===== week grid ===== */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .wk{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:.25s}
@@ -403,9 +403,10 @@ mark{background:linear-gradient(transparent 55%,var(--gold2) 55%);color:inherit;
 /* ===== lesson video ===== */
 .vid{text-align:center;margin:16px 0}
 .vid video{display:block;margin:0 auto;width:min(100%,860px);aspect-ratio:16/9;border-radius:16px;background:var(--ink)}
+.vid.stick{position:sticky;top:110px;z-index:5}@media (max-width:720px){.vid.stick{top:64px;padding:8px}}.vid.stick video{width:min(100%,calc(42vh*16/9))}
 .vid video.tall{width:min(100%,calc(min(72vh,640px)*9/16));aspect-ratio:9/16}
 .pic{text-align:center;margin:16px 0}
-.pic figure{margin:0}.pic figure+figure{margin-top:22px}
+.pic .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.zoomed{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:12px;border:0;overflow:auto;background:#fff}.zoomed img{display:block;margin:12px auto 0;max-width:none;height:auto}.zoomed .btn{position:sticky;top:0;inset-inline-start:0;z-index:1}.pic figure{margin:0}.pic figure+figure{margin-top:22px}
 .pic img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto 10px;border-radius:14px}
 /* ===== read aloud ===== */
 .rl{position:relative;flex:none;display:inline-grid;place-items:center;width:30px;height:30px;padding:0;margin-inline-start:8px;vertical-align:middle;border:1.5px solid var(--line);border-radius:99px;background:#fff;color:var(--navy);transition:background .15s,border-color .15s}
@@ -574,6 +575,7 @@ body.rl-open main{padding-bottom:280px}
 </header>
 <main id="app" tabindex="-1"></main>
 <footer class="foot"><img src="assets/logo.png" alt=""><span>International Education Egypt — برنامج التقييمات التفاعلي للغة العربية، الصف السادس الابتدائي، الفصل الدراسي الأول. جميع الأسئلة من كتاب «الأداءات والتقييمات».</span></footer>
+<script src="protect.js"></script>
 <script>window.BANK=[];window.PASSAGES={};window.MODELS={};</script>
 <script src="data/w1.js"></script>
 <script src="data/w2.js"></script>
@@ -593,6 +595,10 @@ body.rl-open main{padding-bottom:280px}
 <script src="data/revision.js"></script>
 <script src="data/wordbank.js"></script>
 <script src="data/nahw-extra.js"></script>
+<script src="data/reading-review.js"></script>
+<script src="data/texts-review.js"></script>
+<script src="data/nahw-review.js"></script>
+<script src="data/faq-review.js"></script>
 <script src="app.js"></script>
 <link rel="stylesheet" href="IEE-Malek-v1.1.0/iee-malek/iee-malek.css">
 <style>

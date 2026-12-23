@@ -1,1 +1,4 @@
 node_modules
+video-src/**/*.wav
+video-src/**/sample.mp4
+my-videos

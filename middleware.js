@@ -83,12 +83,18 @@ export default async function middleware(request) {
     if (!matchesLicense(rows, email, CODE)) return html(403, notSubscribedPage(email, CODE), out);
     approved.set(key, Date.now() + APPROVED_TTL_MS);
   }
+  // Videos, pictures and narration play inside the program only: opening or saving their link directly is refused.
+  // Older browsers and some phone video players send no Sec-Fetch-Dest; those are let through so lessons still play.
+  const dest = request.headers.get('sec-fetch-dest');
+  if (/^\/assets\/(videos|infographics|whiteboard)\/.+\.(mp4|mp3|webp|jpe?g|png)$/i.test(decodePath(path)) && dest && !['video', 'audio', 'image'].includes(dest))
+    return html(403, messagePage('هذا الملف متاح للمشاهدة داخل البرنامج فقط.', 'This file can only be viewed inside the program.'), out);
   // Let the browser keep program files and re-check them cheaply (304) instead of re-downloading everything each visit.
   // `private` keeps shared caches out; when auth cookies were just set, Supabase's own no-store headers are already in `out`.
   if (!out.has('Cache-Control')) out.set('Cache-Control', 'private, no-cache');
   return next({ headers: out });
 }
 
+const decodePath = p => { try { return decodeURIComponent(p); } catch { return p; } };
 function redirect(url, to, headers) {
   headers.set('Cache-Control', 'private, no-store');
   headers.set('Location', new URL(to, url).toString());

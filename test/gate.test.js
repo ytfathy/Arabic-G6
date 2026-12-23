@@ -166,3 +166,12 @@ test('missing settings fail closed', async () => {
   process.env.PROGRAM_CODE = '';
   try { assert.equal((await get('/')).status, 500); } finally { process.env.PROGRAM_CODE = keep; }
 });
+
+test('media files play inside the program but cannot be opened or saved by link', async () => {
+  const ask = (path, dest) => mw(new Request('https://arabic-g6-assessments.vercel.app' + path, { headers: { cookie: cookieFor(USERS.paid), ...(dest ? { 'sec-fetch-dest': dest } : {}) } }));
+  for (const f of ['/assets/videos/kana.mp4', '/assets/videos/kana%2Emp4', '/assets/infographics/kana.webp', '/assets/whiteboard/mustaqbal/audio/b0.mp3']) {
+    for (const d of ['document', 'empty', 'iframe']) assert.equal((await ask(f, d)).status, 403, `${f} ${d}`);
+    for (const d of ['video', 'audio', 'image', '']) assert.equal((await ask(f, d)).status, 200, `${f} ${d}`);
+  }
+  assert.equal((await ask('/assets/whiteboard/mustaqbal/index.html', 'document')).status, 200);
+});

@@ -199,9 +199,9 @@ let PREV_SESSION=null;
 function route(){ if(ROUTING)return; ROUTING=true; if(SESSION&&/^#study-/.test(location.hash))PREV_SESSION=SESSION; try{ const ae=document.activeElement; if(ae&&ae!==document.body&&ae.blur)ae.blur(); routeInner(); } finally { ROUTING=false; } }
 function routeInner(){ const h=(location.hash||"#home").slice(1); if(h!=="run"&&SESSION){if(SESSION.submitted&&h!=="home"&&window.malek)malek.goodbye();endSessionSilently();}
  const [r,arg]=(()=>{const m=h.match(/^([a-z]+)-?([\w-]*)$/i);return m?[m[1],m[2]]:["home",""]})();
- const navCur={study:"skills",notes:"skills",info:"skills",home:"home",weeks:"weeks",week:"weeks",skills:"skills",skill:"skills",lesson:"skills",exams:"exams",progress:"progress",key:"key",words:"words",nahw:"home",run:SESSION?SESSION.nav:"home"}[r]||"home";
- drawNav(navCur); const app=$("#app"); window.scrollTo(0,0);
- const V={study:()=>vStudy(arg),notes:()=>vNotes(arg),info:()=>vInfo(arg),home:vHome,weeks:vWeeks,week:()=>vWeek(arg),skills:vSkills,skill:()=>vSkill(+arg),lesson:()=>vLesson(+arg),exams:vExams,progress:vProgress,key:vKey,words:vWords,nahw:vNahw,run:vRun}[r]||vHome;
+ const navCur={study:"skills",notes:"skills",info:"skills",home:"home",weeks:"weeks",week:"weeks",skills:"skills",skill:"skills",lesson:"skills",exams:"exams",progress:"progress",key:"key",words:"words",nahw:"home",reading:"home",texts:"home",nahwvideo:"home",faq:"home",run:SESSION?SESSION.nav:"home"}[r]||"home";
+ document.body.classList.toggle("can-print",r==="run"); drawNav(navCur); const app=$("#app"); window.scrollTo(0,0);
+ const V={study:()=>vStudy(arg),notes:()=>vNotes(arg),info:()=>vInfo(arg),home:vHome,weeks:vWeeks,week:()=>vWeek(arg),skills:vSkills,skill:()=>vSkill(+arg),lesson:()=>vLesson(+arg),exams:vExams,progress:vProgress,key:vKey,words:vWords,nahw:vNahw,reading:()=>vReview("READING_REVIEW","مراجعة القراءة","دروس القراءة"),texts:()=>vReview("TEXTS_REVIEW","مراجعة النصوص","النصوص الشعرية"),nahwvideo:()=>vReview("NAHW_REVIEW","مراجعة النحو","دروس النحو","القواعد"),faq:()=>vReview("FAQ_REVIEW","الأسئلة الشائعة","الأسئلة الأكثر تكرارًا","الإجابات"),run:vRun}[r]||vHome;
  if(r==="run"&&!SESSION){setTimeout(()=>{location.hash="#home";});return;}
  app.innerHTML=`<div class="view">${V()}</div>`; bindView(r,arg); }
 window.addEventListener("hashchange",route);
@@ -221,7 +221,11 @@ function vHome(){ const all=stats(ITEMS); const lastW=AVAILABLE_WEEKS.find(w=>{c
  <a class="mode b" href="#skills"><span class="n">٢</span><h3>ذاكر لي</h3><p>النحو، القراءة، النصوص، الإملاء… كل الأسئلة مجمّعة حسب الدرس من جميع الأسابيع.</p><span class="go">ادخل ←</span></a>
  <a class="mode c" href="#exams"><span class="n">٣</span><h3>منشئ الامتحانات الذكي</h3><p>اختر الدروس وعدد الأسئلة والمدة، واحصل على امتحان من أسئلة الكتاب فقط.</p><span class="go">ادخل ←</span></a>
  <a class="mode d" href="https://nahw-grade6-yara.shiningdisc256.chatgpt.site" target="_blank" rel="noopener"><span class="n">٤</span><h3>مراجعة نحو</h3><p>مراجعة دروس النحو للصف السادس، تفتح في صفحة جديدة.</p><span class="go">افتح المراجعة ↗</span></a>
- <a class="mode e" href="#nahw"><span class="n">٥</span><h3>مراجعات إضافية نحو الترم الأول</h3><p>قطع نحوية وتدريبات واختبارات: اكتب إجابتك في الفراغات، ويُصحَّح حلك فورًا.</p><span class="go">ادخل ←</span></a></div>
+ <a class="mode e" href="#nahw"><span class="n">٥</span><h3>مراجعات إضافية نحو الترم الأول</h3><p>قطع نحوية وتدريبات واختبارات: اكتب إجابتك في الفراغات، ويُصحَّح حلك فورًا.</p><span class="go">ادخل ←</span></a>
+ ${window.READING_REVIEW?`<a class="mode f" href="#reading"><span class="n">٦</span><h3>مراجعة القراءة</h3><p>فيديو واحد لكل دروس القراءة: الأفكار والمعلومات، والكلمة ومعناها ومضادها وجمعها.</p><span class="go">شاهد الفيديو ←</span></a>`:""}
+ ${window.TEXTS_REVIEW?`<a class="mode g" href="#texts"><span class="n">٧</span><h3>مراجعة النصوص</h3><p>فيديو واحد لكل النصوص الشعرية: الأبيات وشرحها وجمالياتها، والكلمة ومعناها ومضادها وجمعها.</p><span class="go">شاهد الفيديو ←</span></a>`:""}
+ ${window.NAHW_REVIEW?`<a class="mode h" href="#nahwvideo"><span class="n">٨</span><h3>فيديو مراجعة نحو</h3><p>فيديو واحد لكل دروس النحو: القاعدة والأمثلة والإعراب، وأسئلة سريعة بعد كل درس.</p><span class="go">شاهد الفيديو ←</span></a>`:""}
+ ${window.FAQ_REVIEW?`<a class="mode i" href="#faq"><span class="n">٩</span><h3>الأسئلة الشائعة</h3><p>فيديو واحد لأكثر الأسئلة تكرارًا في كتاب التقييمات، درسًا بدرس: اسمع السؤال وفكّر، ثم شاهد الإجابة.</p><span class="go">شاهد الفيديو ←</span></a>`:""}</div>
  <div class="panel"><h3>كيف تُصحَّح الإجابات؟</h3><p class="muted" style="margin:0">أسئلة الاختيار والترتيب والتصنيف تُصحح آليًّا. الإجابات المكتوبة تُعدّ صحيحة إذا احتوت على <b>الكلمات المفتاحية</b> للإجابة. أسئلة الإملاء تُصحح بدقة رسم الهمزة. أسئلة التعبير تُقبل إذا حققت عدد الكلمات المطلوب وتضمنت عناصر الموضوع، ويظهر بعدها نموذج كامل (≈٣٠٠ كلمة). البنود المعلّمة <span class="vflag">مراجعة المعلم</span> إجاباتها مقترحة ولا تدخل في الدرجة.</p></div>`;}
 
 function weekCard(w){ const has=AVAILABLE_WEEKS.includes(wk(w)); const s=stats(weekItems(w)); const label=WEEK_LABEL[w];
@@ -251,6 +255,7 @@ function vSkills(){ return `<div class="eyebrow">الوضع (ب)</div><h1>الت
 function vSkill(i){ const s=SKILLS[i]; if(!s)return vSkills(); const Ls=LESSONS.filter(L=>L.sec===s.k);
  const note=s.k==="الأساليب اللغوية"?`<div class="empty">لا يحتوي كتاب التقييمات على قسم مستقل بعنوان «الأساليب اللغوية». أسئلة الأساليب الواردة داخل النصوص والقراءة تبقى في أقسامها الأصلية كما في الكتاب. </div>`:"";
  return `<div class="crumbs"><a href="#skills">التدريب حسب المهارة</a> / ${s.k}</div><div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1 style="color:${s.d}">${s.k}</h1><p class="muted" style="margin:0">${AR(Ls.length)} درس/موضوع من الأسابيع المتاحة</p></div>${Ls.length?`<button class="btn" data-start-skill="${i}" style="background:${s.c}">تدرّب على المهارة كاملة</button>`:""}</div>
+ ${s.k==="القراءة"&&window.READING_REVIEW?`<a class="btn gold" style="margin-top:14px" href="#reading">🎬 مراجعة القراءة</a>`:""}${s.k==="النصوص"&&window.TEXTS_REVIEW?`<a class="btn gold" style="margin-top:14px" href="#texts">🎬 مراجعة النصوص</a>`:""}${s.k==="النحو"&&window.NAHW_REVIEW?`<a class="btn gold" style="margin-top:14px" href="#nahwvideo">🎬 فيديو مراجعة نحو</a>`:""}
  <div class="lesson-list" style="margin-top:16px">${Ls.map(L=>{const st=stats(L.items);return `<div class="lesson"><a class="lt plain" href="#lesson-${L.idx}"><b>${esc(L.lesson)}</b><span>${[...L.weeks].map(w=>WEEK_LABEL[w]).join("، ")} · ${AR(L.nScore)} سؤال يُصحح${L.items.some(x=>x.it.v)?" · بنود للمراجعة":""}</span></a><span class="study-row">${infoBtn(L.lesson,"soft sm")}${studyBtn(L.lesson)}</span>${ring(st.total?st.att/st.total:0,54,6,s.d)}</div>`;}).join("")}</div>${note}`;}
 
 function vLesson(i){ const L=LESSONS[i]; if(!L)return vSkills(); const s=SK[L.sec]; const st=stats(L.items);
@@ -306,6 +311,13 @@ const NAHW_X=[...(window.NAHW_EXTRA||[]).map(p=>({id:"nx-"+p.n,group:"قطع ن�
 function vNahw(){const all=NAHW_X.flatMap(L=>L.items),c=SK["النحو"].c;let g="";
  return `<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h1>${WEEK_LABEL.NX}</h1><p class="muted" style="margin:0">${AR(all.length)} سؤالًا: قطع نحوية وتدريبات واختبارات، مع تصحيح تلقائي</p></div><button class="btn" data-start-nahw="all">حل الكل</button></div>
  ${NAHW_X.map((L,i)=>{const st=stats(L.items);const head=L.group!==g?`${g?"</div>":""}<h2 style="margin-top:22px">${L.group}</h2><div class="lesson-list">`:"";g=L.group;return `${head}<div class="lesson"><button class="lt plain" data-start-nahw="${i}"><b>${L.b.lesson}</b><span>${L.start?esc(L.start)+" · ":""}عدد الأسئلة: ${AR(L.items.length)}</span></button>${L.items.some(touched)?`<button class="btn soft sm" data-start-nahw="${i}" data-redo="1">↺ إعادة الأسئلة</button>`:""}${ring(st.total?st.att/st.total:0,54,6,c)}</div>`;}).join("")}</div>`;}
+
+/* ---------- مراجعة القراءة / مراجعة النصوص / فيديو مراجعة نحو / الأسئلة الشائعة: one video per section (built in video-src; chapters in data/reading-review.js, texts-review.js, nahw-review.js and faq-review.js) ---------- */
+const clock=t=>AR(Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"));
+function vReview(key,name,lessons,learn="الكلمات"){const V=window[key];if(!V)return vHome();
+ return `<div class="eyebrow">فيديو شامل</div><h1>${name}</h1><p class="muted">كل ${lessons} في فيديو واحد. حاول تقول الإجابة قبل ما تظهر، وشاهده أكثر من مرة لتثبت ${learn}.</p>
+ <section class="panel vid stick"><video id="readVid" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="${V.video.replace(/\.mp4$/,".jpg")}" src="${V.video}" aria-label="فيديو ${name}"></video></section>
+ <h2>اذهب إلى أي جزء</h2><div class="lesson-list">${V.chapters.map(c=>`<div class="lesson"><button class="lt plain" data-seek="${c.t}"><b>${esc(c.title)}</b><span>يبدأ عند ${clock(c.t)}</span></button><span class="study-row">${c.parts.map(([n,t])=>`<button class="btn soft sm" data-seek="${t}">${n}</button>`).join("")}</span></div>`).join("")}</div>`;}
 
 /* ---------- session ---------- */
 function unitsFromBlocks(blocks){return blocks.map(b=>({b:b.id,idx:b.items.map((it,i)=>it.t?i:null).filter(i=>i!=null)}));}
@@ -412,6 +424,8 @@ function bindView(r,arg){
  $$("[data-start-skill]").forEach(b=>b.onclick=()=>{const s=SKILLS[+b.dataset.startSkill];const bs=LESSONS.filter(L=>L.sec===s.k).flatMap(L=>L.blocks);startSession({title:"مهارة: "+s.k,units:unitsFromBlocks(bs),nav:"skills",back:"#skill-"+b.dataset.startSkill});});
  const wbx=$("#wbExam");if(wbx)wbx.onclick=()=>{GEN.sel=new Set(WORD_BANK.map(L=>L.key));GEN.types=null;GEN.title="امتحان بنك الكلمات";GEN.n=Math.min(GEN.n,WORD_BANK.reduce((s,L)=>s+L.items.length,0));location.hash="#exams";};
  $$("[data-start-words]").forEach(b=>b.onclick=()=>{const k=b.dataset.startWords;const Ls=k==="all"?WORD_BANK:[WORD_BANK[+k]];if(b.dataset.redo){redoItems(Ls);}startSession({title:"بنك الكلمات"+(k==="all"?"":" — "+Ls[0].title),units:unitsFromBlocks(Ls.flatMap(L=>L.blocks)),nav:"words",back:"#words"});});
+ $$("[data-zoom]").forEach(b=>b.onclick=()=>{const d=document.createElement("dialog");d.className="zoomed";d.setAttribute("aria-label","الصورة مكبرة");d.innerHTML=`<button type="button" class="btn sm">✕ إغلاق</button>`;const im=$("img",b).cloneNode();im.loading="eager";d.append(im);d.onclick=e=>{if(e.target!==im)d.close();};d.onclose=()=>d.remove();document.body.append(d);d.showModal();});
+ $$("[data-seek]").forEach(b=>b.onclick=()=>{const v=$("#readVid");const go=()=>{v.currentTime=+b.dataset.seek;v.play().catch(()=>{});};if(v.readyState)go();else{v.addEventListener("loadedmetadata",go,{once:true});v.preload="metadata";v.load();}});
  $$("[data-start-nahw]").forEach(b=>b.onclick=()=>{const k=b.dataset.startNahw;const Ls=k==="all"?NAHW_X:[NAHW_X[+k]];if(b.dataset.redo)redoItems(Ls);startSession({title:WEEK_LABEL.NX+(k==="all"?"":" — "+Ls[0].b.lesson),units:unitsFromBlocks(Ls.map(L=>L.b)),nav:"home",back:"#nahw"});});
  $$("[data-start-lesson]").forEach(b=>b.onclick=()=>{const L=LESSONS[+b.dataset.startLesson];startSession({title:L.lesson,units:unitsFromBlocks(L.blocks),mode:b.dataset.mode,nav:"skills",back:"#lesson-"+L.idx});});
  if(r==="run")bindRun();
@@ -752,7 +766,7 @@ function noteHTML(x,i){const h=x.h?`<h3>${esc(x.h)}</h3>`:"";let b="";
 function vNotes(id){const R=REV[id];if(!R||R.sections.every(x=>x.type==="flag"))return `<div class="empty">لا يوجد ملخص لهذا الدرس بعد. <a href="#skills">عودة</a></div>`;
  const idea=R.sections.find(x=>x.type==="idea");
  return `<div class="crumbs no-print"><a href="#skills">التدريب حسب المهارة</a> / <a href="#study-${id}">ذاكر لي</a> / ملخص بخط اليد</div>
- <div class="row no-print" style="margin-bottom:12px"><button class="btn gold sm" type="button" onclick="print()">🖨️ طباعة الملخص</button><a class="btn soft sm" href="#study-${id}">📘 البطاقة الكاملة</a></div>
+ <div class="row no-print" style="margin-bottom:12px"><a class="btn soft sm" href="#study-${id}">📘 البطاقة الكاملة</a></div>
  <article class="notebook"><header class="nb-head"><span class="nb-ico" aria-hidden="true">${R.icon||"📘"}</span><h1><mark>${esc(R.title)}</mark></h1><small>${esc(R.kind)} · ${esc(R.src)}</small></header>
  ${idea?noteHTML(idea,-1):""}<div class="nb-grid">${R.sections.filter(x=>x!==idea).map(noteHTML).join("")}</div>
  <footer class="nb-foot">✍️ ملخصي · اللغة العربية · الصف السادس</footer></article>`;}
@@ -790,13 +804,13 @@ function infoPoster(R,sk){const top=R.sections[0].type==="idea"?R.sections[0]:nu
  ${rest.filter(x=>x.type!=="objectives").map(infoSec).join("")}${rest.filter(x=>x.type==="objectives").map(infoSec).join("")}</article>`;}
 function vInfo(id){const R=REV[id];if(!R||R.sections.every(x=>x.type==="flag"))return `<div class="empty">لا يوجد إنفوجرافيك لهذا الدرس؛ لأن كتاب الطالب لا يحتوي على شرح له. <a href="#skills">عودة</a></div>`;
  return `<div class="crumbs no-print"><a href="#skills">ذاكر لي</a> / <a href="#study-${id}">${esc(R.title)}</a> / إنفوجرافيك</div>
- <div class="row no-print" style="margin-bottom:12px"><button class="btn gold sm" type="button" onclick="print()">🖨️ طباعة الإنفوجرافيك</button><a class="btn soft sm" href="#study-${id}">📘 بطاقة المراجعة</a></div>
+ <div class="row no-print" style="margin-bottom:12px"><a class="btn soft sm" href="#study-${id}">📘 بطاقة المراجعة</a></div>
  ${mediaHTML(R)}${infoPoster(R,SK[R.kind]||SK["النحو"])}
  <div class="row no-print" style="margin-top:16px;justify-content:center"><button class="btn gold" id="startRev">ابدأ حل التقييم ←</button></div>`;}
 /* lesson video: R.video is an .mp4 path, its poster is the same name with .jpg; shown 16:9 unless R.videoTall (a phone-style 9:16 video) */
-const videoHTML=R=>R&&R.video?`<section class="panel vid no-print"><h3>🎬 شاهد شرح الدرس</h3><video class="${R.videoTall?"tall":""}" controls playsinline preload="none" poster="${R.video.replace(/\.mp4$/,".jpg")}" src="${R.video}" aria-label="فيديو شرح: ${esc(R.title)}"></video></section>`:"";
+const videoHTML=R=>R&&R.video?`<section class="panel vid no-print"><h3>🎬 شاهد شرح الدرس</h3><video class="${R.videoTall?"tall":""}" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="${R.video.replace(/\.mp4$/,".jpg")}" src="${R.video}" aria-label="فيديو شرح: ${esc(R.title)}"></video></section>`:"";
 /* picture infographics: R.pictures[].text is the text inside the image, for the reader and the script bar */
-const pictureHTML=R=>R&&R.pictures?`<section class="panel pic"><h3>🖼️ ${R.pictures.length>1?"القواعد في صور":"الدرس في صورة"}</h3>${R.pictures.map((p,i)=>`<figure data-say="${esc(p.text)}"><a href="${p.src}" target="_blank" rel="noopener" title="اضغط لتكبير الصورة"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="إنفوجرافيك مصور${R.pictures.length>1?" "+AR(i+1):""} لدرس ${esc(R.title)}؛ نصه متاح من زر اسمع"></a></figure>`).join("")}</section>`:"";
+const pictureHTML=R=>R&&R.pictures?`<section class="panel pic"><h3>🖼️ ${R.pictures.length>1?"القواعد في صور":"الدرس في صورة"}</h3>${R.pictures.map((p,i)=>`<figure data-say="${esc(p.text)}"><button type="button" class="zoom" data-zoom title="اضغط لتكبير الصورة"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="إنفوجرافيك مصور${R.pictures.length>1?" "+AR(i+1):""} لدرس ${esc(R.title)}؛ نصه متاح من زر اسمع"></button></figure>`).join("")}</section>`:"";
 /* whiteboard lesson: R.whiteboard is a self-contained page (drawings + recorded narration + quiz), opened in a new tab */
 const boardHTML=R=>R&&R.whiteboard?`<section class="panel vid no-print"><h3>🧑‍🏫 فيديو سبورة</h3><p class="muted" style="margin:0 0 12px">المدرس يشرح الدرس على السبورة خطوة بخطوة بالصوت والرسم، وفي الآخر ٣ أسئلة.</p><a class="btn gold" href="${R.whiteboard}" target="_blank" rel="noopener">▶️ فيديو سبورة</a></section>`:"";
 const mediaHTML=R=>videoHTML(R)+boardHTML(R)+pictureHTML(R);
