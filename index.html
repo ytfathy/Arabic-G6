@@ -6,7 +6,7 @@
 <title>اللغة العربية – الصف السادس | International Education Egypt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400..700&family=Playpen+Sans+Arabic:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400..700&family=Playpen+Sans+Arabic:wght@400..700&family=Aref+Ruqaa&display=swap" rel="stylesheet">
 <style>
 :root{
  /* palette: every fill below is one of these six; text uses dark shades of the same hues so it stays readable */
@@ -101,7 +101,7 @@ h1{font-size:clamp(26px,4.4vw,44px)}h2{font-size:clamp(21px,3vw,28px)}h3{font-si
 .mode h3{position:relative;font-size:22px}
 .mode p{position:relative;margin:4px 0 12px;color:var(--ink2)}
 .mode .go{position:relative;font-weight:700;color:var(--navy)}
-.mode.a{border-top:8px solid var(--forest)}.mode.b{border-top:8px solid var(--mauve)}.mode.c{border-top:8px solid var(--bluebell)}.mode.d{border-top:8px solid var(--duck)}.mode.e{border-top:8px solid var(--beryl)}.mode.f{border-top:8px solid var(--mauve)}.mode.g{border-top:8px solid var(--bluebell)}.mode.h{border-top:8px solid var(--duck)}.mode.i{border-top:8px solid var(--forest)}
+.mode.a{border-top:8px solid var(--forest)}.mode.b{border-top:8px solid var(--mauve)}.mode.c{border-top:8px solid var(--bluebell)}.mode.d{border-top:8px solid var(--duck)}.mode.e{border-top:8px solid var(--beryl)}.mode.f{border-top:8px solid var(--mauve)}.mode.g{border-top:8px solid var(--bluebell)}.mode.h{border-top:8px solid var(--duck)}.mode.i{border-top:8px solid var(--forest)}.mode.j{border-top:8px solid var(--mauve)}
 /* ===== week grid ===== */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .wk{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:.25s}
@@ -139,8 +139,8 @@ h1{font-size:clamp(26px,4.4vw,44px)}h2{font-size:clamp(21px,3vw,28px)}h3{font-si
 @media (max-width:720px){.sess-head{position:static}}
 .sess-head h2{font-size:clamp(18px,2.6vw,24px);margin:0}
 .seg{display:inline-flex;background:var(--paper2);border-radius:12px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;padding:6px 14px;border-radius:9px;font-weight:600;font-size:15.5px;color:var(--ink2)}
-.seg button.on{background:var(--card);color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button,.seg a{border:0;background:transparent;padding:6px 14px;border-radius:9px;font-weight:600;font-size:15.5px;color:var(--ink2)}
+.seg button.on,.seg a.on{background:var(--card);color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .sess-meta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:15.5px;color:var(--ink2)}
 .sess-meta .bar{flex:1;min-width:140px}
 .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--bad)}
@@ -550,6 +550,24 @@ body.rl-open main{padding-bottom:280px}
  .ig-examples td{background:none;text-align:start;padding:2px 0}
  .ig-examples td::before{content:attr(data-c);display:block;font:600 14px/1.5 var(--f-body);color:var(--cd)}
 }
+/* read-only question-and-answer book */
+body.read-only{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.seg a{text-decoration:none}
+.bk-g{color:var(--c);margin-top:24px}.bk-row{text-decoration:none;color:inherit}.bk-row i{font-style:normal;color:#fff;font-size:14px;border-radius:6px;padding:1px 8px;display:inline-block;margin:2px 0}
+.bk-per{margin:26px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.bk-b{background:var(--card);border-radius:16px;padding:0 0 14px;margin-bottom:20px;overflow:hidden}
+.bk-b header{border-inline-start:7px solid var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);padding:12px 16px}.bk-b h3{margin:6px 0 0;font-size:19px}
+.bk-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.bk-meta span{background:var(--c);color:#fff;font-weight:700;border-radius:8px;padding:2px 12px}.bk-meta small{color:var(--c);font-weight:700;font-size:15.5px}
+.bk-b>p,.bk-pass,.bk-q{margin:14px 16px 0}.bk-sub{color:var(--c);font-weight:700}
+.bk-pass{border:2px solid var(--c);border-radius:12px;padding:10px 16px;font-family:var(--f-text);font-size:21px;line-height:2}.bk-pass>b{font-family:var(--f-body);font-size:16px;color:var(--c)}
+.bk-poem{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;text-align:center}
+.bk-qt{display:flex;gap:10px;font-weight:600;color:var(--c);font-size:18px}.bk-qt>div{flex:1;min-width:0}.bk-n{flex:none;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--c);color:#fff;font-size:16px}
+.bk-opts{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:400;color:var(--ink)}
+.bk-a{display:flex;gap:12px;margin:6px 40px 0 0;background:#F1F5EE;border-radius:12px;padding:10px 14px;font-size:17px}.bk-a>div{flex:1;min-width:0}.bk-al{flex:none;color:var(--ok)}
+.bk-a table{width:100%;border-collapse:collapse}.bk-a th,.bk-a td{text-align:start;vertical-align:top;padding:5px 0 5px 10px;border-bottom:1px solid #d5dfd0}.bk-a tr:last-child>*{border-bottom:0}.bk-a th{width:34%;font-weight:600;color:var(--ink2)}
+.bk-ex{color:var(--ink2);font-size:15.5px;margin-top:4px}.bk-par{margin-top:8px}.bk-naskh{font:600 21px/1.9 var(--f-text);color:var(--ink)}.bk-ruqaa{font:400 25px/1.8 "Aref Ruqaa",serif}
+@media(max-width:720px){.bk-b>p,.bk-pass,.bk-q{margin-inline:12px}.bk-a{margin-right:0;flex-direction:column;gap:2px}.bk-poem{grid-template-columns:1fr}.bk-poem>div:nth-child(even){margin-bottom:8px}}
+@media print{body.read-only>*{display:none!important}body.read-only::before{content:"هذه الصفحات للقراءة داخل البرنامج فقط، ولا تُطبع.";font-size:20px}}
 @media print{
  .top,nav.main,.rl,.foot,.no-print,.crumbs,.sess-foot,.seg,.study-btn,.alert,.toast,.confetti,.modal-bg,body>[class*="iee-m-"]{display:none!important}
  body{background:#fff}

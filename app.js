@@ -199,9 +199,9 @@ let PREV_SESSION=null;
 function route(){ if(ROUTING)return; ROUTING=true; if(SESSION&&/^#study-/.test(location.hash))PREV_SESSION=SESSION; try{ const ae=document.activeElement; if(ae&&ae!==document.body&&ae.blur)ae.blur(); routeInner(); } finally { ROUTING=false; } }
 function routeInner(){ const h=(location.hash||"#home").slice(1); if(h!=="run"&&SESSION){if(SESSION.submitted&&h!=="home"&&window.malek)malek.goodbye();endSessionSilently();}
  const [r,arg]=(()=>{const m=h.match(/^([a-z]+)-?([\w-]*)$/i);return m?[m[1],m[2]]:["home",""]})();
- const navCur={study:"skills",notes:"skills",info:"skills",home:"home",weeks:"weeks",week:"weeks",skills:"skills",skill:"skills",lesson:"skills",exams:"exams",progress:"progress",key:"key",words:"words",nahw:"home",reading:"home",texts:"home",nahwvideo:"home",faq:"home",run:SESSION?SESSION.nav:"home"}[r]||"home";
- document.body.classList.toggle("can-print",r==="run"); drawNav(navCur); const app=$("#app"); window.scrollTo(0,0);
- const V={study:()=>vStudy(arg),notes:()=>vNotes(arg),info:()=>vInfo(arg),home:vHome,weeks:vWeeks,week:()=>vWeek(arg),skills:vSkills,skill:()=>vSkill(+arg),lesson:()=>vLesson(+arg),exams:vExams,progress:vProgress,key:vKey,words:vWords,nahw:vNahw,reading:()=>vReview("READING_REVIEW","مراجعة القراءة","دروس القراءة"),texts:()=>vReview("TEXTS_REVIEW","مراجعة النصوص","النصوص الشعرية"),nahwvideo:()=>vReview("NAHW_REVIEW","مراجعة النحو","دروس النحو","القواعد"),faq:()=>vReview("FAQ_REVIEW","الأسئلة الشائعة","الأسئلة الأكثر تكرارًا","الإجابات"),run:vRun}[r]||vHome;
+ const navCur={study:"skills",notes:"skills",info:"skills",home:"home",weeks:"weeks",week:"weeks",skills:"skills",skill:"skills",lesson:"skills",exams:"exams",progress:"progress",key:"key",words:"words",nahw:"home",bookw:"home",books:"home",reading:"home",texts:"home",nahwvideo:"home",faq:"home",run:SESSION?SESSION.nav:"home"}[r]||"home";
+ document.body.classList.toggle("can-print",r==="run");document.body.classList.toggle("read-only",r==="bookw"||r==="books"); drawNav(navCur); const app=$("#app"); window.scrollTo(0,0);
+ const V={study:()=>vStudy(arg),notes:()=>vNotes(arg),info:()=>vInfo(arg),home:vHome,weeks:vWeeks,week:()=>vWeek(arg),skills:vSkills,skill:()=>vSkill(+arg),lesson:()=>vLesson(+arg),exams:vExams,progress:vProgress,key:vKey,words:vWords,nahw:vNahw,bookw:()=>vBook("bookw",arg),books:()=>vBook("books",arg),reading:()=>vReview("READING_REVIEW","مراجعة القراءة","دروس القراءة"),texts:()=>vReview("TEXTS_REVIEW","مراجعة النصوص","النصوص الشعرية"),nahwvideo:()=>vReview("NAHW_REVIEW","مراجعة النحو","دروس النحو","القواعد"),faq:()=>vReview("FAQ_REVIEW","الأسئلة الشائعة","الأسئلة الأكثر تكرارًا","الإجابات"),run:vRun}[r]||vHome;
  if(r==="run"&&!SESSION){setTimeout(()=>{location.hash="#home";});return;}
  app.innerHTML=`<div class="view">${V()}</div>`; bindView(r,arg); }
 window.addEventListener("hashchange",route);
@@ -225,7 +225,8 @@ function vHome(){ const all=stats(ITEMS); const lastW=AVAILABLE_WEEKS.find(w=>{c
  ${window.READING_REVIEW?`<a class="mode f" href="#reading"><span class="n">٦</span><h3>مراجعة القراءة</h3><p>فيديو واحد لكل دروس القراءة: الأفكار والمعلومات، والكلمة ومعناها ومضادها وجمعها.</p><span class="go">شاهد الفيديو ←</span></a>`:""}
  ${window.TEXTS_REVIEW?`<a class="mode g" href="#texts"><span class="n">٧</span><h3>مراجعة النصوص</h3><p>فيديو واحد لكل النصوص الشعرية: الأبيات وشرحها وجمالياتها، والكلمة ومعناها ومضادها وجمعها.</p><span class="go">شاهد الفيديو ←</span></a>`:""}
  ${window.NAHW_REVIEW?`<a class="mode h" href="#nahwvideo"><span class="n">٨</span><h3>فيديو مراجعة نحو</h3><p>فيديو واحد لكل دروس النحو: القاعدة والأمثلة والإعراب، وأسئلة سريعة بعد كل درس.</p><span class="go">شاهد الفيديو ←</span></a>`:""}
- ${window.FAQ_REVIEW?`<a class="mode i" href="#faq"><span class="n">٩</span><h3>الأسئلة الشائعة</h3><p>فيديو واحد لأكثر الأسئلة تكرارًا في كتاب التقييمات، درسًا بدرس: اسمع السؤال وفكّر، ثم شاهد الإجابة.</p><span class="go">شاهد الفيديو ←</span></a>`:""}</div>
+ ${window.FAQ_REVIEW?`<a class="mode i" href="#faq"><span class="n">٩</span><h3>الأسئلة الشائعة</h3><p>فيديو واحد لأكثر الأسئلة تكرارًا في كتاب التقييمات، درسًا بدرس: اسمع السؤال وفكّر، ثم شاهد الإجابة.</p><span class="go">شاهد الفيديو ←</span></a>`:""}
+ <a class="mode j" href="#bookw"><span class="n">${AR(6+["READING_REVIEW","TEXTS_REVIEW","NAHW_REVIEW","FAQ_REVIEW"].filter(k=>window[k]).length)}</span><h3>كتاب التقييمات: سؤال وإجابة</h3><p>كل أسئلة الكتاب وتحت كل سؤال إجابته النموذجية، مرتبة بالأسابيع أو بالمهارات.</p><span class="go">افتح الكتاب ←</span></a></div>
  <div class="panel"><h3>كيف تُصحَّح الإجابات؟</h3><p class="muted" style="margin:0">أسئلة الاختيار والترتيب والتصنيف تُصحح آليًّا. الإجابات المكتوبة تُعدّ صحيحة إذا احتوت على <b>الكلمات المفتاحية</b> للإجابة. أسئلة الإملاء تُصحح بدقة رسم الهمزة. أسئلة التعبير تُقبل إذا حققت عدد الكلمات المطلوب وتضمنت عناصر الموضوع، ويظهر بعدها نموذج كامل (≈٣٠٠ كلمة). البنود المعلّمة <span class="vflag">مراجعة المعلم</span> إجاباتها مقترحة ولا تدخل في الدرجة.</p></div>`;}
 
 function weekCard(w){ const has=AVAILABLE_WEEKS.includes(wk(w)); const s=stats(weekItems(w)); const label=WEEK_LABEL[w];
@@ -318,6 +319,53 @@ function vReview(key,name,lessons,learn="الكلمات"){const V=window[key];if
  return `<div class="eyebrow">فيديو شامل</div><h1>${name}</h1><p class="muted">كل ${lessons} في فيديو واحد. حاول تقول الإجابة قبل ما تظهر، وشاهده أكثر من مرة لتثبت ${learn}.</p>
  <section class="panel vid stick"><video id="readVid" controls controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="${V.video.replace(/\.mp4$/,".jpg")}" src="${V.video}" aria-label="فيديو ${name}"></video></section>
  <h2>اذهب إلى أي جزء</h2><div class="lesson-list">${V.chapters.map(c=>`<div class="lesson"><button class="lt plain" data-seek="${c.t}"><b>${esc(c.title)}</b><span>يبدأ عند ${clock(c.t)}</span></button><span class="study-row">${c.parts.map(([n,t])=>`<button class="btn soft sm" data-seek="${t}">${n}</button>`).join("")}</span></div>`).join("")}</div>`;}
+
+/* ---------- كتاب التقييمات سؤال وإجابة: read-only book in two orders (by week, by skill) ----------
+   Drawn from BANK, so corrections show here too. No file is served; printing, copying and saving are blocked on these pages. */
+const BOOK_COL={"القراءة":"#1E7A5A","النحو":"#8E2C74","النصوص":"#3F48A8","الإملاء":"#B4560B","الاستماع":"#0F7396","الكتابة":"#B3283B","التحدث":"#7A6A00","الخط":"#56636E","تقييم تشخيصي":"#6E4630"};
+const BOOK_Q={"w4p1a1#0":"صنّف كل كلمة في نوعها:","w9p1a2#0":"رتّب الفقرات بالترتيب الصحيح:"}; // on-screen wording of the exercise («اسحب», «اضغط») makes no sense here
+const BOOK_MERGE={"تطبيقات على أنواع المعارف":"أنواع المعارف","تطبيقات على الأسماء الخمسة":"الأسماء الخمسة وعلاماتها الإعرابية","تطبيقات على كان وأخواتها":"كان وأخواتها","تطبيقات على إن وأخواتها":"إن وأخواتها","تطبيقات على الهمزة المتوسطة على الألف":"الهمزة المتوسطة على الألف","تطبيقات على الهمزة المتوسطة على الواو":"الهمزة المتوسطة على الواو","تطبيقات على كتابة نص معلوماتي":"كتابة نص معلوماتي","تطبيقات على كتابة التقرير":"كتابة التقرير"};
+const nScreen=bs=>bs.reduce((n,b)=>n+b.items.filter(i=>i.t).length,0);
+const BOOKS=(()=>{const seq=UNITS.flatMap(u=>u.weeks.map(wk));const bs=BANK.filter(b=>b.id!=="w6p4").map((b,i)=>[b,i]).sort((x,y)=>seq.indexOf(wk(x[0].w))-seq.indexOf(wk(y[0].w))||x[1]-y[1]).map(x=>x[0]);
+ const weeks=UNITS.flatMap(u=>u.weeks.map(w=>({id:wk(w),group:u.n+": "+u.t,title:WEEK_LABEL[w],blocks:bs.filter(b=>wk(b.w)===wk(w))})));
+ const skills=Object.keys(BOOK_COL).sort((x,y)=>(y==="النحو")-(x==="النحو")).flatMap((sec,si)=>{const L=new Map();bs.filter(b=>b.sec===sec).forEach(b=>{const k=sec==="الخط"?"تدريبات الخط (النسخ والرقعة)":BOOK_MERGE[b.lesson]||b.lesson;L.has(k)||L.set(k,[]);L.get(k).push(b);});
+  return[...L].map(([title,blocks],li)=>({id:si+"-"+li,group:sec,title,blocks,c:BOOK_COL[sec]}));});
+ return{bookw:{title:"كتاب التقييمات بالأسابيع",parts:weeks},books:{title:"كتاب التقييمات بالمهارات",parts:skills}};})();
+const LET=["أ","ب","ج","د","هـ","و"];
+function bookItem(b,i,it,n){const key=b.id+"#"+i;let q=fmtQ(String(BOOK_Q[key]||it.q||"").replace(/^\s*[٠-٩]+ ?[)–-] ?/,"")),opts=[],a;
+ const tb=rows=>`<table>${rows.map(([l,v])=>`<tr><th>${fmtQ(l)}</th><td>${v}</td></tr>`).join("")}</table>`;
+ switch(it.t){
+  case"mcq":opts=it.opts.map((o,k)=>`<b>${LET[k]}</b> ${esc(o)}`);a=`<b>${LET[it.a]})</b> ${esc(it.opts[it.a])}`;break;
+  case"multi":a=tb(it.fields.map(f=>[f.l,fmtQ(f.ans)]));break;
+  case"set":a=tb(it.groups.map(g=>[g.l,g.opts.map(o=>esc(o.ans)).join("<br>")]));break;
+  case"sort":opts=it.words.map(w=>esc(w[0]));a=tb(it.cats.map((c,ci)=>[c,it.words.filter(w=>w[1]===ci).map(w=>esc(w[0])).join("، ")||"—"]));break;
+  case"order":opts=it.opts.map(esc);a=it.a.map((o,k)=>`<div>${AR(k+1)}- ${esc(o)}</div>`).join("");break;
+  case"blanks":q=esc(it.q).replace(/\{\d\}/g,"..........");opts=it.opts.map(esc);a=esc(it.q).replace(/\{(\d)\}/g,(m,d)=>`<u>${esc(it.a[+d])}</u>`);break;
+  case"copy":q=`اكتب العبارة الآتية بخطَّي النسخ والرقعة:<div class="bk-naskh">${esc(it.text)}</div>`;a=tb([["خط النسخ",`<span class="bk-naskh">${esc(it.text)}</span>`],["خط الرقعة",`<span class="bk-ruqaa">${esc(it.text.replace(/[\u064B-\u0652]/g,""))}</span>`]]);break;
+  case"essay":{const m=MODELS[it.model];a=`<b>${esc(m.title)}</b>${m.text.split(/\n+/).map(p=>`<div class="bk-par">${esc(p)}</div>`).join("")}`;break;}
+  default:a=fmtQ(answerText(it));}
+ // notes that name another book, or a list on the exercise screen, are left out
+ const ex=it.ex&&!/كتاب الطالب ص|في القائمة/.test(it.ex)?`<div class="bk-ex">${fmtQ(it.ex)}</div>`:"";
+ const plain=x=>x.replace(/<\/(tr|div|th)>|<br>/g,"، ").replace(/<[^>]+>/g," ");
+ return `<div class="bk-q" data-say="${plain(q)}. الإجابة: ${plain(a)}"><div class="bk-qt"><span class="bk-n">${AR(n)}</span><div>${q}${opts.length?`<div class="bk-opts">${opts.map(o=>`<span>${o}</span>`).join("")}</div>`:""}</div></div><div class="bk-a"><b class="bk-al">الإجابة</b><div>${it.v?'<span class="vflag">إجابة مقترحة</span> ':""}${a}${ex}</div></div></div>`;}
+function bookPart(book,P){let last="",per="";
+ return P.blocks.map(b=>{const c=BOOK_COL[b.sec];let n=0,pre="",sub="",txt="";
+  if(book==="bookw"&&b.p&&String(b.p)!==per){per=String(b.p);pre=`<h2 class="bk-per">${PERIOD_NAME[b.p]}: ${esc((PERIODS[b.w]||[])[b.p-1]||"")}</h2>`;}
+  const add=(t,l,poem)=>{if(!t)return;if(t.startsWith("P_"))t=PASSAGES[t];if(t===last){txt+=`<p class="muted">${l} السابق نفسه.</p>`;return;}last=t;
+   txt+=`<div class="bk-pass" data-say="${esc(t.replace(/\*\*\*/g,"، "))}"><b>${l}</b>${poem?`<div class="bk-poem">${t.split("\n").map(r=>r.split("***").map(x=>`<div>${esc(x)}</div>`).join("")).join("")}</div>`:`<div>${esc(t).replace(/\n/g,"<br>")}</div>`}</div>`;};
+  add(b.listen&&PASSAGES[b.listen],"نص الاستماع");add(b.passage,"النص",b.poem);
+  const where=[b.p?PERIOD_NAME[b.p]:"",b.kind==="review"?"":KIND_LABEL[b.kind].replace(/^.+: /,""),b.grp?`المجموعة (${b.grp})`:""].filter(Boolean).join(" · ");
+  const items=b.items.map((it,i)=>it.t?bookItem(b,i,it,++n):`<p class="bk-sub">${fmtQ(it.sub)}</p>`).join("");
+  return `${pre}<section class="bk-b" style="--c:${c}"><header><div class="bk-meta"><span>${book==="bookw"?b.sec:WEEK_LABEL[b.w]}</span><small>${book==="bookw"?"الدرس: "+esc(b.lesson.replace(/^(درس|نص): /,""))+" · ":""}${where}</small></div><h3>${fmtQ(b.title)}</h3></header>${txt}${items}</section>`;}).join("");}
+function vBook(book,arg){const B=BOOKS[book],i=B.parts.findIndex(p=>p.id===arg),P=B.parts[i];
+ if(!P){let g="";return `<div class="crumbs"><a href="#home">الصفحة الرئيسية</a> / كتاب التقييمات: سؤال وإجابة</div><h1>كتاب التقييمات: سؤال وإجابة</h1><p class="muted">كل سؤال وتحته إجابته النموذجية. للقراءة داخل البرنامج فقط.</p>
+ <div class="seg">${[["bookw","حسب الأسبوع"],["books","حسب المهارة"]].map(([k,l])=>`<a class="${k===book?"on":""}" ${k===book?'aria-current="page"':""} href="#${k}">${l}</a>`).join("")}</div>
+ ${B.parts.map(p=>{const head=p.group!==g?`${g?"</div>":""}<h2 class="bk-g" style="--c:${p.c||"var(--ink)"}">${p.group}</h2><div class="lesson-list">`:"";g=p.group;return `${head}<a class="lesson bk-row" href="#${book}-${p.id}"><span class="lt"><b>${esc(p.title)}</b><span>${p.c?"":[...new Set(p.blocks.map(b=>b.sec))].map(s=>`<i style="background:${BOOK_COL[s]}">${s}</i>`).join(" ")+" "}عدد الأسئلة: ${AR(nScreen(p.blocks))}</span></span></a>`;}).join("")}</div>`;}
+ const go=(p,l)=>p?`<a class="btn soft" href="#${book}-${p.id}">${l}: ${esc(p.title)}</a>`:"<span></span>";
+ return `<div class="crumbs"><a href="#${book}">${B.title}</a> / ${P.c?P.group+" / ":""}${esc(P.title)}</div><h1${P.c?` style="color:${P.c}"`:""}>${esc(P.title)}</h1><div class="bk">${bookPart(book,P)}</div><div class="row" style="justify-content:space-between;margin-top:18px">${go(B.parts[i-1],"السابق")}${go(B.parts[i+1],"التالي")}</div>`;}
+const onBook=()=>/^#book[ws]/.test(location.hash);
+["copy","cut","contextmenu","dragstart"].forEach(ev=>document.addEventListener(ev,e=>{if(onBook())e.preventDefault();}));
+window.addEventListener("keydown",e=>{if(onBook()&&(e.ctrlKey||e.metaKey)&&["KeyP","KeyS","KeyC","KeyA"].includes(e.code)){e.preventDefault();e.stopPropagation();toast("هذه الصفحات للقراءة داخل البرنامج فقط");}},true);
 
 /* ---------- session ---------- */
 function unitsFromBlocks(blocks){return blocks.map(b=>({b:b.id,idx:b.items.map((it,i)=>it.t?i:null).filter(i=>i!=null)}));}
